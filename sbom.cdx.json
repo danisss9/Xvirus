@@ -1,0 +1,2557 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d5a463fd-54c6-4cfb-a342-2ab6647ad41f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T23:34:54Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/generate-bom.py",
+          "supplier": {
+            "name": "Xvirus",
+            "url": [
+              "https://xvirus.net"
+            ]
+          },
+          "description": "Generated from the NuGet restore graph (project.assets.json), nuspec metadata and source review."
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "xvirus:XvirusSDK-bundle",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus SDK and CLI",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Xvirus anti-malware SDK (C#, Native, Node.js bindings) and command-line scanner.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/danisss9/XesckSDK"
+        },
+        {
+          "type": "website",
+          "url": "https://xvirus.net"
+        }
+      ]
+    },
+    "supplier": {
+      "name": "Xvirus",
+      "url": [
+        "https://xvirus.net"
+      ]
+    },
+    "properties": [
+      {
+        "name": "xvirus:scope",
+        "value": "BaseLibrary, CSharpSDK, NativeSDK, NodeSDK, XvirusCLI (examples, service, UI, installer, cloud and website excluded)"
+      },
+      {
+        "name": "xvirus:note",
+        "value": "Software bill of materials. NuGet hashes are SHA-512 of the restored .nupkg files."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "xvirus:BaseLibrary",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "BaseLibrary",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Core .NET 8 scan engine shared by all SDK bindings: signature/heuristic DBs, AI (ONNX) and AI script (LLM) engines, updater, settings, firewall rules.",
+      "properties": [
+        {
+          "name": "xvirus:project",
+          "value": "BaseLibrary/BaseLibrary.csproj"
+        },
+        {
+          "name": "xvirus:targetFramework",
+          "value": "net8.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:CSharpSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusSDK",
+      "version": "5.2.2",
+      "purl": "pkg:nuget/XvirusSDK@5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "C# SDK (managed, framework-dependent). Distributed as NuGet package and CSharpSDK.zip.",
+      "properties": [
+        {
+          "name": "xvirus:project",
+          "value": "CSharpSDK/CSharpSDK.csproj"
+        },
+        {
+          "name": "xvirus:artifact",
+          "value": "XvirusSDK.dll"
+        },
+        {
+          "name": "xvirus:distribution",
+          "value": "XvirusSDK.5.2.2.nupkg; CSharpSDK.zip"
+        },
+        {
+          "name": "xvirus:selfContained",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:NativeSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusSDK-Native",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Native AOT shared library with C-compatible exports (XvirusSDK.dll / XvirusSDK.so).",
+      "properties": [
+        {
+          "name": "xvirus:project",
+          "value": "NativeSDK/NativeSDK.csproj"
+        },
+        {
+          "name": "xvirus:artifact",
+          "value": "XvirusSDK.dll; XvirusSDK.so"
+        },
+        {
+          "name": "xvirus:runtimeIdentifiers",
+          "value": "win-x64; linux-x64 (glibc>=2.23); linux-musl-x64 (musl>=1.2.2)"
+        },
+        {
+          "name": "xvirus:publishAot",
+          "value": "true"
+        },
+        {
+          "name": "xvirus:distribution",
+          "value": "NativeSDK-Windows.zip; NativeSDK-Linux-glibc.zip; NativeSDK-Linux-musl.zip"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:NodeSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusNodeSDK",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Node.js native addon (Native AOT .node module + ESM/CJS loader and .d.ts) built with node-api-dotnet.",
+      "properties": [
+        {
+          "name": "xvirus:project",
+          "value": "NodeSDK/NodeSDK.csproj"
+        },
+        {
+          "name": "xvirus:artifact",
+          "value": "XvirusNodeSDK.node; XvirusNodeSDK.mjs; XvirusNodeSDK.cjs; XvirusNodeSDK.d.ts"
+        },
+        {
+          "name": "xvirus:runtimeIdentifiers",
+          "value": "win-x64; linux-x64 (glibc>=2.23); linux-musl-x64 (musl>=1.2.2)"
+        },
+        {
+          "name": "xvirus:publishAot",
+          "value": "true"
+        },
+        {
+          "name": "xvirus:distribution",
+          "value": "NodeSDK-Windows.zip; NodeSDK-Linux-glibc.zip; NodeSDK-Linux-musl.zip"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "xvirus:XvirusCLI",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusCLI",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Command-line scanner (self-contained .NET 8 application) built on the C# SDK.",
+      "properties": [
+        {
+          "name": "xvirus:project",
+          "value": "XvirusCLI/XvirusCLI.csproj"
+        },
+        {
+          "name": "xvirus:artifact",
+          "value": "XvirusCLI.exe; XvirusCLI"
+        },
+        {
+          "name": "xvirus:runtimeIdentifiers",
+          "value": "win-x64; linux-x64 (glibc>=2.23); linux-musl-x64 (musl>=1.2.2)"
+        },
+        {
+          "name": "xvirus:selfContained",
+          "value": "true"
+        },
+        {
+          "name": "xvirus:distribution",
+          "value": "XvirusCLI-Windows.zip; XvirusCLI-Linux-glibc.zip; XvirusCLI-Linux-musl.zip"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/CommunityToolkit.HighPerformance@8.4.2",
+      "name": "CommunityToolkit.HighPerformance",
+      "version": "8.4.2",
+      "purl": "pkg:nuget/CommunityToolkit.HighPerformance@8.4.2",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "da19adaeb535f31e8d2f799bb80ab0cb42a99e810424eb8aeac1f944a41f0ff8c78a39f6a6abea0540bb586cbd7603412fd04303b78e0b4922aec34f329d9fe1"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "This package includes high performance .NET helpers such as:",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/CommunityToolkit.HighPerformance/8.4.2"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/CommunityToolkit/dotnet"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/CommunityToolkit/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "35dfe7b12da0e64384bfaec7ebc0883196a89f9f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/LLamaSharp.Backend.Cpu@0.27.0",
+      "name": "LLamaSharp.Backend.Cpu",
+      "version": "0.27.0",
+      "purl": "pkg:nuget/LLamaSharp.Backend.Cpu@0.27.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7d939f9ec58ac7f91a3aa08c4a4676c39c30fbefd81aae7a4fc3d6b2dd0a8ed997401b61340b84d751c86b130ae53043d045aaa02c6a942f285423acb05e3e31"
+        }
+      ],
+      "authors": [
+        {
+          "name": "llama.cpp Authors"
+        }
+      ],
+      "description": "LLamaSharp.Backend.Cpu is a backend for LLamaSharp to use with Cpu only.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/LLamaSharp.Backend.Cpu/0.27.0"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/SciSharp/LLamaSharp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/LLamaSharp@0.27.0",
+      "name": "LLamaSharp",
+      "version": "0.27.0",
+      "purl": "pkg:nuget/LLamaSharp@0.27.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cbf9641d12220a193d94fd551881fe6d7524c7b08f159880aa69b32e629ca61b434b5c24daeb557a677912c4971faaef2986bf4baf3fe8dcd422d1e64abb7f3b"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Rinne"
+        },
+        {
+          "name": "Martin Evans"
+        },
+        {
+          "name": "jlsantiago and all the other contributors in https://github.com/SciSharp/LLamaSharp/graphs/contributors."
+        }
+      ],
+      "description": "LLamaSharp is a cross-platform library to run 🦙LLaMA/Mtmd model (and others) in your local device.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/LLamaSharp/0.27.0"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/SciSharp/LLamaSharp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "7cbbc45e421d55794d5050d126e0b96511007007"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@10.0.5",
+      "name": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8500771ead4b945d0d90654dc9922fc084086372ccec2c35a188cd893bdd36a9b3ce2a5501610ad5ce6c8f61f96855f4b9d9e380f2f14982aad9fba9b9e4bca3"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides the IAsyncEnumerable<T> and IAsyncDisposable interfaces and helper types for .NET Standard 2.0. This package is not required starting with .NET Standard 2.1 and .NET Core 3.0.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.Bcl.AsyncInterfaces/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Bcl.Memory@10.0.5",
+      "name": "Microsoft.Bcl.Memory",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/Microsoft.Bcl.Memory@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a1d4eb2320c93e0a82284a3ab0e39f3338744da3ee7d8fd22c7aeb324a8697119655ce4d41b643e61d5fc5ffd0f8fac69e172de555a699f291100e21e89b539e"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides Base64Url, Utf8, Index, and Range types support for .NET Framework and .NET Standard.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.Bcl.Memory/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
+      "name": "Microsoft.CodeAnalysis.Analyzers",
+      "version": "3.3.4",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "03193170f47eae1797d129afa4b54818b84e51700a1b9e9aeb8915f55419e32f6047d6663d79ea66f1c99e6c0b4b0ceb10fea3ba7505d75bee73e6aaa39afaf2"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Analyzers for consumers of Microsoft.CodeAnalysis NuGet package, i.e. extensions and applications built on top of .NET Compiler Platform (Roslyn). This package is included as a development dependency of Microsoft.CodeAnalysis NuGet...",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.CodeAnalysis.Analyzers/3.3.4"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/roslyn-analyzers"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/roslyn-analyzers"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "22ea6422f85b05ca0793cc3b76375487be407f5d"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.CodeAnalysis.Common@4.1.0",
+      "name": "Microsoft.CodeAnalysis.Common",
+      "version": "4.1.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.Common@4.1.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6cdcd3cb13f7883e453c51df543975e58ebfc12a08ededcc795d2539a8fd8a06c82938e0ae6bb0e8ba15274ea350d140efe29a0c2fce22c4ad5a5fc5409cfab1"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "A shared package used by the Microsoft .NET Compiler Platform (\"Roslyn\").",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.CodeAnalysis.Common/4.1.0"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/roslyn"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/roslyn"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "260d16a8ee0ab42d94d8dfdfe85a1279c85dcffd"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.1.0",
+      "name": "Microsoft.CodeAnalysis.CSharp",
+      "version": "4.1.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.1.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b1bbba9031b3a3d6df431baa5a978413b23d3f7d1b4ae6449e90f3f7fab3db4394ea99bbf59eb7fbf06c0333b67bf47f43dee406ba63eb8ef0a24667115afdef"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": ".NET Compiler Platform (\"Roslyn\") support for C#, Microsoft.CodeAnalysis.CSharp.dll.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.CodeAnalysis.CSharp/4.1.0"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/roslyn"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/roslyn"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "260d16a8ee0ab42d94d8dfdfe85a1279c85dcffd"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
+      "name": "Microsoft.DotNet.ILCompiler",
+      "version": "8.0.34",
+      "purl": "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4e1b2e8faa060da1494a63cb5ed3120ddad82da6974c6155311a695478f0ed955fabb4874bb1488cbdc299f68012fe6ea4ed607806604ea3cc4c0e06486dbf61"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides a native AOT compiler and runtime for .NET",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.DotNet.ILCompiler/8.0.34"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "b455eab3a099cbec2bbd8e5b1b4703177c325284"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.AI.Abstractions@10.4.1",
+      "name": "Microsoft.Extensions.AI.Abstractions",
+      "version": "10.4.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.AI.Abstractions@10.4.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "671854ff083d04e737a2189b84b975f2da0f2d69bdeb2b10a04fb73a10a0ad9d1350f65dedbb14986b5e79ab73d3ccb07b2b8f20486dc94cc465317eddb31611"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Abstractions representing generative AI components.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.Extensions.AI.Abstractions/10.4.1"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/extensions"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "b797b53993672eae537cf2cebe6ad3cf58c507e6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.5",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "89532dabd791bf3ca1c7cf78f44193d0e09825f5e2ef7ed26d15735971391ab3a01a3e40699f5e52ec40fc14947e638c00b2a7fe0f0a7c568d430d1e881de5c8"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Abstractions for dependency injection.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.5",
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f4739daa50ed3e9b557262808ec43f36be51c5faba14c60b761bd987595599e291ef7f2a79879c403efe95da285dffaed8acf347591a7d2a615a78083370baba"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Logging abstractions for Microsoft.Extensions.Logging.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "name": "Microsoft.JavaScript.NodeApi.Generator",
+      "version": "0.9.44",
+      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "730869e49d3e1f16fa7fe4f24080ab9bd7f4d06df2d8a08d5ab3b453bc810518903305e45febfd48c5fd6d465dd9961b010c025d8d6b5ff129cf204a3f12df99"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Node-API bindings for .Net",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi.Generator/0.9.44"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/microsoft/node-api-dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "5b149325b1dad00b4c70446fc2a6564a01c152ca"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "name": "Microsoft.JavaScript.NodeApi",
+      "version": "0.9.44",
+      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5d058b5e046aff3bc007c5320398e88ecf1997a34af197f332c868c90191f131651e98a726aaeb8d912c56be9bdb5d8da2c657fcec5294cf47eeac2a7e066ddf"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Node-API bindings for .Net",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi/0.9.44"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/microsoft/node-api-dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "5b149325b1dad00b4c70446fc2a6564a01c152ca"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.ML.OnnxRuntime.Managed@1.24.4",
+      "name": "Microsoft.ML.OnnxRuntime.Managed",
+      "version": "1.24.4",
+      "purl": "pkg:nuget/Microsoft.ML.OnnxRuntime.Managed@1.24.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b98ec128d07702283324b91b0c4a27af2a832fd7439dbf83069b16c28a7f12126e0fb68d6a4e9c2d8b8ef147032d93d23fcd5bdf0221485aab8eabfd3edb60c"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "This package contains ONNX Runtime for .Net platforms",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime.Managed/1.24.4"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Microsoft/onnxruntime"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/onnxruntime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "2d924974ef147392ced8409d36bd6d2e7fcc8a74"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.ML.OnnxRuntime@1.24.4",
+      "name": "Microsoft.ML.OnnxRuntime",
+      "version": "1.24.4",
+      "purl": "pkg:nuget/Microsoft.ML.OnnxRuntime@1.24.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f3de61b85055ad99191068e5b31052643de9e83df609dcfaabc0ccf54714a6cd9828561d151f1379f693820141513625bdc4b27cd4e998e394fd991e2faf62cf"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "This package contains native shared library artifacts for all supported platforms of ONNX Runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.4"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Microsoft/onnxruntime"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Microsoft/onnxruntime.git"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "2d924974ef147392ced8409d36bd6d2e7fcc8a74"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+      "name": "Microsoft.NET.ILLink.Tasks",
+      "version": "8.0.34",
+      "purl": "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "028306c08ff7f3cb2fcc0450d8d602db9bc539019c7f5dc58105afeb54f03c074f50c39e8d7a50c41407ad0a577ea33bbeac718f5137480917fce904d9cb8287"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "MSBuild tasks for running the IL Linker",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.NET.ILLink.Tasks/8.0.34"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "b455eab3a099cbec2bbd8e5b1b4703177c325284"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.NETCore.Platforms@2.1.2",
+      "name": "Microsoft.NETCore.Platforms",
+      "version": "2.1.2",
+      "purl": "pkg:nuget/Microsoft.NETCore.Platforms@2.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "98e272dccd1437e2d41b6d5d2c63316966443fac58a501292eebee11005aa309da5f862e847e8d98d52537db22faf364012e9dc09fff3753b80e62dfd828a456"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides runtime information required to resolve target framework, platform, and runtime specific implementations of .NETCore packages.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/Microsoft.NETCore.Platforms/2.1.2"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SixLabors.ImageSharp@3.1.12",
+      "name": "SixLabors.ImageSharp",
+      "version": "3.1.12",
+      "purl": "pkg:nuget/SixLabors.ImageSharp@3.1.12",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "88083ace27e28571054bfb7b7e21e1641180742a7715abec1788b66480e9d097de61e0d5cef9a56d8d423618482a299a233af34a2e4cfcd045716bd94f6ac1fc"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Six Labors and contributors"
+        }
+      ],
+      "description": "A new, fully featured, fully managed, cross-platform, 2D graphics API for .NET",
+      "licenses": [
+        {
+          "license": {
+            "name": "Six Labors Split License",
+            "url": "https://github.com/SixLabors/ImageSharp/blob/main/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/SixLabors.ImageSharp/3.1.12"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/SixLabors/ImageSharp"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/SixLabors/ImageSharp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "4224257dccf1005973ae51de06993e4b3e502c21"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Collections.Immutable@6.0.0",
+      "name": "System.Collections.Immutable",
+      "version": "6.0.0",
+      "purl": "pkg:nuget/System.Collections.Immutable@6.0.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "978cd9275594da1aa94101d7cf5aef0b77ad55937ed832e640c3bbf4584e4d91cc9fcb4346bf96536f3bb1ba260f40444e598a0e7d32814815cbd939c6490974"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "This package provides collections that are thread safe and guaranteed to never change their contents, also known as immutable collections. Like strings, any methods that perform modifications will not change the existing instance but...",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Collections.Immutable/6.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "4822e3c3aa77eb82b2fb33c9321f923cf11ddde6"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Diagnostics.DiagnosticSource@10.0.5",
+      "name": "System.Diagnostics.DiagnosticSource",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0826f31d0dba2f78ec91dc0787ee1bc715bce2550c22b00099e4a5a4eebd025ad05740ca6e3d7f23e7de2da2d2b997aa5cfafd5254b2d0e7206685ce9366bafe"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides Classes that allow you to decouple code logging rich (unserializable) diagnostics/telemetry (e.g. framework) from code that consumes it (e.g. tools)",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Interactive.Async@7.0.0",
+      "name": "System.Interactive.Async",
+      "version": "7.0.0",
+      "purl": "pkg:nuget/System.Interactive.Async@7.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0a48feb60d8154e674a0ba7b1406e37ef47203f04c914855c5138b77ec76db39dc451e8a0fb09d173018a7ef4ca3671e77100ca365fd64dca166eebc8dd0c84f"
+        }
+      ],
+      "authors": [
+        {
+          "name": ".NET Foundation and Contributors"
+        }
+      ],
+      "description": "Interactive Extensions Async Library used to express queries over asynchronous enumerable sequences.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Interactive.Async/7.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/reactive"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/reactive"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "b1b81fbfe09298655b4dae5cfe0c2269e7323f4e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.IO.Pipelines@10.0.4",
+      "name": "System.IO.Pipelines",
+      "version": "10.0.4",
+      "purl": "pkg:nuget/System.IO.Pipelines@10.0.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "57bf913b5eecfedcc2a60ab28fab79bdbe781c50afad168c1304dc283c29a102bae834513b349f7fa92ab731f2896463ea1ad0414996f3434be2915236162960"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Single producer single consumer byte buffer management.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.IO.Pipelines/10.0.4"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "80d3e14f5e08b4888f464e3cd0d0b2445b63ec46"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Linq.Async@7.0.0",
+      "name": "System.Linq.Async",
+      "version": "7.0.0",
+      "purl": "pkg:nuget/System.Linq.Async@7.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "03659c8bdd8ecaea1d8bc60b310089274bc7ab38111601141b52bab5035ca311dddf0d390752ef1b35efc509c660f20be02af8862707cada64d85d89c7c4d91e"
+        }
+      ],
+      "authors": [
+        {
+          "name": ".NET Foundation and Contributors"
+        }
+      ],
+      "description": "Provides support for Language-Integrated Query (LINQ) over IAsyncEnumerable<T> sequences.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Linq.Async/7.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/reactive"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/reactive"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "b1b81fbfe09298655b4dae5cfe0c2269e7323f4e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2",
+      "name": "System.Linq.AsyncEnumerable",
+      "version": "10.0.2",
+      "purl": "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5b4883c6b72734901b9b4592499f19e8fb4ddbbf844f07e3dc752d1113ffb1f2cc8cf146012efd959d2e3d2ffa3b1b08cb43048e9acf1f69c445184d32e75d0f"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "System.Linq.AsyncEnumerable",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Linq.AsyncEnumerable/10.0.2"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "44525024595742ebe09023abe709df51de65009b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Memory@4.5.5",
+      "name": "System.Memory",
+      "version": "4.5.5",
+      "purl": "pkg:nuget/System.Memory@4.5.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5c85a20ef28f5da4ef79a07b1d581a9c394e091a23d3797e8ebc0dbdc81efedf2f84660abea57e74cbfa1b84805f6368366374c197d53d302517065c66f54e53"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides types for efficient representation and pooling of managed, stack, and native memory segments and sequences of such segments, along with primitives to parse and format UTF-8 encoded text stored in those memory segments.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Memory/4.5.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Numerics.Tensors@10.0.5",
+      "name": "System.Numerics.Tensors",
+      "version": "10.0.5",
+      "purl": "pkg:nuget/System.Numerics.Tensors@10.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d8d8e3dab79ef75babde558dc90ae3955831b4ecfc855edff767b34dd41cfffd92d5311088d27a0d1f7f83133dd5271ad0a864dbc4236220b2ec2d9f3e0a9c0b"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides support for operating over tensors.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Numerics.Tensors/10.0.5"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "a612c2a1056fe3265387ae3ff7c94eba1505caf9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Reflection.Metadata@6.0.0",
+      "name": "System.Reflection.Metadata",
+      "version": "6.0.0",
+      "purl": "pkg:nuget/System.Reflection.Metadata@6.0.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b1f7c339c7b1d42dc73b9903a253987165d3c11a5963f2ef26e8cce923239faddf58c2567216000269280095e56e9679c9fe1df8a320c5df8b7844dae200fdb1"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "This packages provides a low-level .NET (ECMA-335) metadata reader and writer. It's geared for performance and is the ideal choice for building higher-level libraries that intend to provide their own object model, such as compilers.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Reflection.Metadata/6.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "4822e3c3aa77eb82b2fb33c9321f923cf11ddde6"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Reflection.MetadataLoadContext@6.0.0",
+      "name": "System.Reflection.MetadataLoadContext",
+      "version": "6.0.0",
+      "purl": "pkg:nuget/System.Reflection.MetadataLoadContext@6.0.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4ae2bca931db986dcf4e82e8d5312af1849f637d4588a8404819a3a335130257838225f81f65f88e6d153c56fe2b6b284929983f21d3a47a77e5372d7cdb43cd"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides read-only reflection on assemblies in an isolated context with support for assemblies that have different architectures and runtimes.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Reflection.MetadataLoadContext/6.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "4822e3c3aa77eb82b2fb33c9321f923cf11ddde6"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+      "name": "System.Runtime.CompilerServices.Unsafe",
+      "version": "6.0.0",
+      "purl": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fe251e3f7b6ad52d1774d368333e42f6dc0b4ab33f4c7faa1251e45d668fbee34eb7ef7d1bbe4dad5d0e4b612a1f1e7030dee9a29623a5cf284e30b5cb5e832e"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides the System.Runtime.CompilerServices.Unsafe class, which provides generic, low-level functionality for manipulating pointers.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Runtime.CompilerServices.Unsafe/6.0.0"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "4822e3c3aa77eb82b2fb33c9321f923cf11ddde6"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Text.Encoding.CodePages@4.5.1",
+      "name": "System.Text.Encoding.CodePages",
+      "version": "4.5.1",
+      "purl": "pkg:nuget/System.Text.Encoding.CodePages@4.5.1",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e09d894176dfb633cca6920727b202f955d0f577c46a037ddaf6593681b5da2fb345e6258a6e5d3285c50b567383bb6c9ca0ccec93e8e5b61f14ae0985eab8e3"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides support for code-page based encodings, including Windows-1252, Shift-JIS, and GB2312.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Text.Encoding.CodePages/4.5.1"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Text.Encodings.Web@10.0.4",
+      "name": "System.Text.Encodings.Web",
+      "version": "10.0.4",
+      "purl": "pkg:nuget/System.Text.Encodings.Web@10.0.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ea0dc1ee336c3d135fe25bae62dd6a13847c4b7248fb332c7c658bf4876fe0c93567d1a1fab09a829f6c1b701e8cf4bcef2063d438e8a4ce22df04b3d169c4aa"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides types for encoding and escaping strings for use in JavaScript, HyperText Markup Language (HTML), and uniform resource locators (URL).",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Text.Encodings.Web/10.0.4"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "80d3e14f5e08b4888f464e3cd0d0b2445b63ec46"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Text.Json@10.0.4",
+      "name": "System.Text.Json",
+      "version": "10.0.4",
+      "purl": "pkg:nuget/System.Text.Json@10.0.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d6d44f46df03fe4ce318bede9b5b89de2265bd5202dc6fec649f99812bed5582d71863b6e82964ab2d9be6eb6cfe9c91ef4e98c3cff103b7b1788d8f239d1da7"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides high-performance and low-allocating types that serialize objects to JavaScript Object Notation (JSON) text and deserialize JSON text to objects, with UTF-8 support built-in. Also provides types to read and write JSON text...",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Text.Json/10.0.4"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/dotnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "80d3e14f5e08b4888f464e3cd0d0b2445b63ec46"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Threading.Tasks.Extensions@4.5.4",
+      "name": "System.Threading.Tasks.Extensions",
+      "version": "4.5.4",
+      "purl": "pkg:nuget/System.Threading.Tasks.Extensions@4.5.4",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ced793f86f31b86bba992fa6cc3cd85dbcd2eeb7772ba1636fd46266562524f6a6dbf854ec9081641544732c0db91fa86759dc4ef73f72ad1f691af73f4d4e56"
+        }
+      ],
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Provides additional types that simplify the work of writing concurrent and asynchronous code.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.nuget.org/packages/System.Threading.Tasks.Extensions/4.5.4"
+        },
+        {
+          "type": "website",
+          "url": "https://dot.net/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:hashSubject",
+          "value": "nupkg (SHA-512 from NuGet restore)"
+        },
+        {
+          "name": "xvirus:usage",
+          "value": "build-time only (compiler / trimmer / source generator); not redistributed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:onnxruntime@1.24.4",
+      "name": "onnxruntime",
+      "version": "1.24.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "purl": "pkg:github/microsoft/onnxruntime@v1.24.4",
+      "cpe": "cpe:2.3:a:microsoft:onnx_runtime:1.24.4:*:*:*:*:*:*:*",
+      "description": "ONNX Runtime native inference engine (CPU), redistributed from the Microsoft.ML.OnnxRuntime package. Runs the PE-classifier model.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/onnxruntime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:files",
+          "value": "onnxruntime.dll, onnxruntime_providers_shared.dll (win-x64); libonnxruntime.so, libonnxruntime_providers_shared.so (linux-x64)"
+        },
+        {
+          "name": "xvirus:sourceCommit",
+          "value": "2d924974ef147392ced8409d36bd6d2e7fcc8a74"
+        },
+        {
+          "name": "xvirus:redistributedBy",
+          "value": "pkg:nuget/Microsoft.ML.OnnxRuntime@1.24.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:llama.cpp@3f7c29d318e3",
+      "name": "llama.cpp",
+      "version": "3f7c29d318e317b63f54c558bc69803963d7d88c",
+      "authors": [
+        {
+          "name": "The llama.cpp Authors"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "purl": "pkg:github/ggml-org/llama.cpp@3f7c29d318e317b63f54c558bc69803963d7d88c",
+      "description": "llama.cpp / ggml CPU backend (noavx, avx, avx2, avx512 variants) redistributed in LLamaSharp.Backend.Cpu. Runs the script-classifier LLM.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ggml-org/llama.cpp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:files",
+          "value": "llama, ggml, ggml-base, ggml-cpu, mtmd (.dll / .so) per CPU variant"
+        },
+        {
+          "name": "xvirus:redistributedBy",
+          "value": "pkg:nuget/LLamaSharp.Backend.Cpu@0.27.0"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "platform:dotnet-runtime@8.0.34",
+      "name": "Microsoft.NETCore.App (.NET Runtime)",
+      "version": "8.0.34",
+      "authors": [
+        {
+          "name": "Microsoft"
+        },
+        {
+          "name": ".NET Foundation"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "cpe": "cpe:2.3:a:microsoft:.net:8.0.34:*:*:*:*:*:*:*",
+      "description": ".NET 8 runtime. Compiled into the Native AOT SDKs, bundled with the self-contained CLI, host-provided for the C# SDK.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://dotnet.microsoft.com/download/dotnet/8.0"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:patchVersion",
+          "value": "latest 8.0.x patch known to the .NET SDK at publish time (CI: DOTNET_VERSION=8.0.x)"
+        },
+        {
+          "name": "xvirus:linkage",
+          "value": "NativeSDK/NodeSDK: statically compiled (Native AOT); XvirusCLI: bundled (self-contained); CSharpSDK: provided by host app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "platform:openssl",
+      "name": "OpenSSL (libssl / libcrypto)",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR OpenSSL"
+        }
+      ],
+      "description": "System OpenSSL used by .NET on Linux for hashing, X.509/PKCS#7 parsing and TLS. Not bundled; resolved from the host OS at runtime.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.openssl.org"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system (not redistributed)"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "linux-x64, linux-musl-x64"
+        },
+        {
+          "name": "xvirus:supportedVersions",
+          "value": "1.1.x or 3.x (as supported by .NET 8)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "platform:windows-wintrust",
+      "name": "Windows WinTrust / CryptoAPI (wintrust.dll, crypt32.dll)",
+      "scope": "required",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Windows Authenticode and security-catalog verification, P/Invoked directly by BaseLibrary (SignatureVerifier). Not bundled.",
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system (not redistributed)"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "win-x64"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "data:xvirus-ai-model",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusAI PE classifier (model.ai)",
+      "scope": "optional",
+      "description": "First-party ONNX image-classification model for PE files (trained with AITrainer). Downloaded by the updater into the database folder; used when EnableAIScan is on.",
+      "properties": [
+        {
+          "name": "xvirus:format",
+          "value": "ONNX"
+        },
+        {
+          "name": "xvirus:file",
+          "value": "Database/model.ai"
+        },
+        {
+          "name": "xvirus:delivery",
+          "value": "runtime download from cloud.xvirus.net (versioned by updateinfo)"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "data:xvirus-script-model",
+      "name": "Script classifier LLM (scriptmodel.gguf)",
+      "scope": "optional",
+      "description": "Qwen Coder 1.5B model in GGUF format, run on CPU with llama.cpp to classify .bat/.cmd/.ps1/.py/.js/.vbs scripts. Downloaded only when EnableAIScriptScan is on (default off).",
+      "properties": [
+        {
+          "name": "xvirus:format",
+          "value": "GGUF"
+        },
+        {
+          "name": "xvirus:file",
+          "value": "Database/scriptmodel.gguf"
+        },
+        {
+          "name": "xvirus:upstreamModel",
+          "value": "Qwen Coder 1.5B (Alibaba Cloud Qwen team)"
+        },
+        {
+          "name": "xvirus:delivery",
+          "value": "runtime download from cloud.xvirus.net (versioned by updateinfo)"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "data:xvirus-databases",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus detection databases",
+      "scope": "required",
+      "description": "Signature, whitelist, heuristic and malicious-vendor databases. Downloaded and refreshed by the updater.",
+      "properties": [
+        {
+          "name": "xvirus:files",
+          "value": "viruslist.db, dailylist.db, whitelist.db, dailywl.db, heurlist.db, heurlist2.db, malvendor.db"
+        },
+        {
+          "name": "xvirus:delivery",
+          "value": "runtime download from cloud.xvirus.net (versioned by updateinfo)"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "service:xvirus-cloud-updateinfo",
+      "provider": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus update info",
+      "endpoints": [
+        "https://cloud.xvirus.net/api/updateinfo"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "description": "Returns current database/model versions and their download URLs. Called by checkUpdate / CLI update.",
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "app code"
+        },
+        {
+          "flow": "inbound",
+          "classification": "version manifest, database and model files"
+        }
+      ]
+    },
+    {
+      "bom-ref": "service:xvirus-cloud-reputation",
+      "provider": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus cloud reputation",
+      "endpoints": [
+        "https://cloud.xvirus.net/api/reputation"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "description": "MD5 hash reputation lookup, used only when EnableCloudScan is on. Fail-open with a 4 s timeout.",
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "file MD5 hash"
+        },
+        {
+          "flow": "inbound",
+          "classification": "malware verdict"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "data:xvirus-ai-model",
+      "dependsOn": []
+    },
+    {
+      "ref": "data:xvirus-databases",
+      "dependsOn": []
+    },
+    {
+      "ref": "data:xvirus-script-model",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:llama.cpp@3f7c29d318e3",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:onnxruntime@1.24.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/CommunityToolkit.HighPerformance@8.4.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/LLamaSharp.Backend.Cpu@0.27.0",
+      "dependsOn": [
+        "native:llama.cpp@3f7c29d318e3"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/LLamaSharp@0.27.0",
+      "dependsOn": [
+        "pkg:nuget/CommunityToolkit.HighPerformance@8.4.2",
+        "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@10.0.5",
+        "pkg:nuget/Microsoft.Bcl.Memory@10.0.5",
+        "pkg:nuget/Microsoft.Extensions.AI.Abstractions@10.4.1",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.5",
+        "pkg:nuget/System.Linq.Async@7.0.0",
+        "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2",
+        "pkg:nuget/System.Numerics.Tensors@10.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@10.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Bcl.Memory@10.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.1.0",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.CodeAnalysis.Common@4.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.CodeAnalysis.Common@4.1.0",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
+        "pkg:nuget/System.Collections.Immutable@6.0.0",
+        "pkg:nuget/System.Memory@4.5.5",
+        "pkg:nuget/System.Reflection.Metadata@6.0.0",
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+        "pkg:nuget/System.Text.Encoding.CodePages@4.5.1",
+        "pkg:nuget/System.Threading.Tasks.Extensions@4.5.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.AI.Abstractions@10.4.1",
+      "dependsOn": [
+        "pkg:nuget/System.Text.Json@10.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.5",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.5",
+        "pkg:nuget/System.Diagnostics.DiagnosticSource@10.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
+        "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.1.0",
+        "pkg:nuget/System.Reflection.MetadataLoadContext@6.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.ML.OnnxRuntime.Managed@1.24.4",
+      "dependsOn": [
+        "pkg:nuget/System.Memory@4.5.5",
+        "pkg:nuget/System.Numerics.Tensors@10.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.ML.OnnxRuntime@1.24.4",
+      "dependsOn": [
+        "native:onnxruntime@1.24.4",
+        "pkg:nuget/Microsoft.ML.OnnxRuntime.Managed@1.24.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.NETCore.Platforms@2.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/SixLabors.ImageSharp@3.1.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Collections.Immutable@6.0.0",
+      "dependsOn": [
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Diagnostics.DiagnosticSource@10.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.IO.Pipelines@10.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Interactive.Async@7.0.0",
+      "dependsOn": [
+        "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Linq.Async@7.0.0",
+      "dependsOn": [
+        "pkg:nuget/System.Interactive.Async@7.0.0",
+        "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Linq.AsyncEnumerable@10.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Memory@4.5.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Numerics.Tensors@10.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Reflection.Metadata@6.0.0",
+      "dependsOn": [
+        "pkg:nuget/System.Collections.Immutable@6.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Reflection.MetadataLoadContext@6.0.0",
+      "dependsOn": [
+        "pkg:nuget/System.Collections.Immutable@6.0.0",
+        "pkg:nuget/System.Reflection.Metadata@6.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Text.Encoding.CodePages@4.5.1",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.NETCore.Platforms@2.1.2",
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Text.Encodings.Web@10.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/System.Text.Json@10.0.4",
+      "dependsOn": [
+        "pkg:nuget/System.IO.Pipelines@10.0.4",
+        "pkg:nuget/System.Text.Encodings.Web@10.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/System.Threading.Tasks.Extensions@4.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "platform:dotnet-runtime@8.0.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "platform:openssl",
+      "dependsOn": []
+    },
+    {
+      "ref": "platform:windows-wintrust",
+      "dependsOn": []
+    },
+    {
+      "ref": "service:xvirus-cloud-reputation",
+      "dependsOn": []
+    },
+    {
+      "ref": "service:xvirus-cloud-updateinfo",
+      "dependsOn": []
+    },
+    {
+      "ref": "xvirus:BaseLibrary",
+      "dependsOn": [
+        "data:xvirus-ai-model",
+        "data:xvirus-databases",
+        "data:xvirus-script-model",
+        "pkg:nuget/LLamaSharp.Backend.Cpu@0.27.0",
+        "pkg:nuget/LLamaSharp@0.27.0",
+        "pkg:nuget/Microsoft.ML.OnnxRuntime@1.24.4",
+        "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+        "pkg:nuget/SixLabors.ImageSharp@3.1.12",
+        "platform:dotnet-runtime@8.0.34",
+        "platform:openssl",
+        "platform:windows-wintrust",
+        "service:xvirus-cloud-reputation",
+        "service:xvirus-cloud-updateinfo"
+      ]
+    },
+    {
+      "ref": "xvirus:CSharpSDK",
+      "dependsOn": [
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:NativeSDK",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
+        "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:NodeSDK",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
+        "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+        "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+        "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:XvirusCLI",
+      "dependsOn": [
+        "xvirus:BaseLibrary",
+        "xvirus:CSharpSDK"
+      ]
+    },
+    {
+      "ref": "xvirus:XvirusSDK-bundle",
+      "dependsOn": [
+        "xvirus:BaseLibrary",
+        "xvirus:CSharpSDK",
+        "xvirus:NativeSDK",
+        "xvirus:NodeSDK",
+        "xvirus:XvirusCLI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1236 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:76edc565-d128-4f6f-a419-162451324046",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T23:34:54Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/generate-bom.py",
+          "supplier": {
+            "name": "Xvirus",
+            "url": [
+              "https://xvirus.net"
+            ]
+          },
+          "description": "Generated from the NuGet restore graph (project.assets.json), nuspec metadata and source review."
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "xvirus:XvirusSDK-bundle",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus SDK and CLI",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Xvirus anti-malware SDK (C#, Native, Node.js bindings) and command-line scanner.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/danisss9/XesckSDK"
+        },
+        {
+          "type": "website",
+          "url": "https://xvirus.net"
+        }
+      ]
+    },
+    "supplier": {
+      "name": "Xvirus",
+      "url": [
+        "https://xvirus.net"
+      ]
+    },
+    "properties": [
+      {
+        "name": "xvirus:scope",
+        "value": "BaseLibrary, CSharpSDK, NativeSDK, NodeSDK, XvirusCLI (examples, service, UI, installer, cloud and website excluded)"
+      },
+      {
+        "name": "xvirus:note",
+        "value": "Cryptographic bill of materials. The SDK has no crypto implementation of its own and no embedded keys or certificates. It uses .NET APIs and Windows WinTrust directly; the underlying primitives come from OS providers."
+      },
+      {
+        "name": "xvirus:note",
+        "value": "Authenticode revocation checking is disabled by design (offline scanning)."
+      },
+      {
+        "name": "xvirus:note",
+        "value": "No certificate pinning for cloud.xvirus.net."
+      },
+      {
+        "name": "xvirus:note",
+        "value": "Non-cryptographic hashes (FNV-1a in BloomFilter.cs, CRC-32 in ZIP extraction) are intentionally out of scope."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "xvirus:BaseLibrary",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "BaseLibrary",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Core .NET 8 scan engine shared by all SDK bindings: signature/heuristic DBs, AI (ONNX) and AI script (LLM) engines, updater, settings, firewall rules."
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:CSharpSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusSDK",
+      "version": "5.2.2",
+      "purl": "pkg:nuget/XvirusSDK@5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "C# SDK (managed, framework-dependent). Distributed as NuGet package and CSharpSDK.zip."
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:NativeSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusSDK-Native",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Native AOT shared library with C-compatible exports (XvirusSDK.dll / XvirusSDK.so)."
+    },
+    {
+      "type": "library",
+      "bom-ref": "xvirus:NodeSDK",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusNodeSDK",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Node.js native addon (Native AOT .node module + ESM/CJS loader and .d.ts) built with node-api-dotnet."
+    },
+    {
+      "type": "application",
+      "bom-ref": "xvirus:XvirusCLI",
+      "supplier": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "XvirusCLI",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Command-line scanner (self-contained .NET 8 application) built on the C# SDK."
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptolib:dotnet-system-security-cryptography@8.0.34",
+      "name": "System.Security.Cryptography / System.Net.Security (.NET)",
+      "version": "8.0.34",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:microsoft:.net:8.0.34:*:*:*:*:*:*:*",
+      "description": "Managed crypto and TLS APIs from the .NET 8 runtime. They delegate to OS providers (CNG/SChannel on Windows, OpenSSL on Linux); .NET has no crypto implementation of its own.",
+      "properties": [
+        {
+          "name": "xvirus:apis",
+          "value": "MD5, SHA1.HashData, X509Certificate2, X509Certificate2Collection.Import, HttpClient/SslStream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptolib:windows-cng",
+      "name": "Windows CNG (bcrypt.dll / ncrypt.dll)",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Windows crypto primitives provider used by .NET on Windows. FIPS 140 validated in Windows (validation applies when the OS runs in FIPS mode).",
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "win-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptolib:windows-wintrust",
+      "name": "Windows WinTrust / CryptoAPI (wintrust.dll, crypt32.dll)",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "Authenticode and catalog verification (WinVerifyTrust, CryptCATAdmin*), P/Invoked directly by BaseLibrary.",
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "win-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptolib:windows-schannel",
+      "name": "Windows SChannel (schannel.dll)",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "description": "TLS implementation used by HttpClient/SslStream on Windows.",
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "win-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptolib:openssl",
+      "name": "OpenSSL (libcrypto / libssl)",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR OpenSSL"
+        }
+      ],
+      "description": "Crypto and TLS provider used by .NET on Linux (glibc and musl builds). Not bundled.",
+      "properties": [
+        {
+          "name": "xvirus:provisioning",
+          "value": "host operating system"
+        },
+        {
+          "name": "xvirus:platform",
+          "value": "linux-x64, linux-musl-x64"
+        },
+        {
+          "name": "xvirus:supportedVersions",
+          "value": "1.1.x or 3.x (as supported by .NET 8)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "128",
+          "classicalSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "description": "File fingerprint for signature/whitelist lookups and cloud reputation queries.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Identifier only: every scanned file is hashed and looked up in whitelist.db/dailywl.db (safe) and viruslist.db/dailylist.db (malware); the hash is also sent to the cloud reputation API."
+        },
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/Scanner.cs:167 (System.Security.Cryptography.MD5); BaseLibrary/Modules/CloudReputation.cs:26"
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": ".NET System.Security.Cryptography -> Windows CNG (bcrypt.dll) / OpenSSL libcrypto (Linux)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "160",
+          "classicalSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "description": "Deterministic Windows Firewall rule names (Xvirus_Block_<first 64 bits of SHA-1>).",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Non-security naming: SHA-1 of the lower-cased block target (UTF-16LE), truncated to 8 bytes."
+        },
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/Firewall.cs:30 (SHA1.HashData)"
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": ".NET System.Security.Cryptography -> Windows CNG (bcrypt.dll)"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "No security impact; collision-broken algorithm used only as a stable identifier."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "parameterSetIdentifier": "256",
+          "classicalSecurityLevel": 128
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "description": "Security-catalog member hash and Authenticode digest verification on Windows.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "CryptCATAdminAcquireContext2(\"SHA256\") + CryptCATAdminCalcHashFromFileHandle2 to find Windows catalog signatures; Authenticode digests verified by WinVerifyTrust; TLS handshake/PRF."
+        },
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/SignatureVerifier.cs:64-83"
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows WinTrust/CryptoAPI (wintrust.dll); TLS: SChannel / OpenSSL"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 4,
+          "parameterSetIdentifier": "384",
+          "classicalSecurityLevel": 192
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "description": "Hash used by the TLS_AES_256_GCM_SHA384 cipher suite and some certificate signatures.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:rsa-pkcs1v15-sha256",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "classicalSecurityLevel": 112
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "description": "Verification of Authenticode signatures on scanned files and of TLS server certificate chains.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Selected by the signer of the scanned file or by the TLS server, not by the SDK. Key size follows the certificate (typically 2048-4096 bits)."
+        },
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/SignatureVerifier.cs:155 (WinVerifyTrust, WINTRUST_ACTION_GENERIC_VERIFY_V2)"
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows WinTrust/CryptoAPI (Authenticode); Windows SChannel / OpenSSL (TLS)"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "Not quantum-safe."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:rsa-pss",
+      "name": "RSASSA-PSS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112
+        },
+        "oid": "1.2.840.113549.1.1.10"
+      },
+      "description": "TLS 1.3 CertificateVerify signatures from an RSA server key.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "Not quantum-safe."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:ecdsa-p256-sha256",
+      "name": "ecdsa-with-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "curve": "secp256r1",
+          "classicalSecurityLevel": 128
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "description": "ECDSA verification for Authenticode signatures and TLS certificates that use EC keys.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Selected by the signer of the scanned file or by the TLS server, not by the SDK."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows WinTrust/CryptoAPI; Windows SChannel / OpenSSL"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "Not quantum-safe."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "curve": "x25519",
+          "classicalSecurityLevel": 128
+        },
+        "oid": "1.3.101.110"
+      },
+      "description": "Ephemeral ECDH key exchange in TLS 1.2 (ECDHE) and TLS 1.3.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "Not quantum-safe (no hybrid ML-KEM group configured)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:ecdh-p256",
+      "name": "ECDH secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "curve": "secp256r1",
+          "classicalSecurityLevel": 128
+        },
+        "oid": "1.2.840.10045.3.1.7"
+      },
+      "description": "Ephemeral ECDH key exchange in TLS when X25519 is not negotiated.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        },
+        {
+          "name": "xvirus:securityNote",
+          "value": "Not quantum-safe."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "classicalSecurityLevel": 128
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      },
+      "description": "TLS record protection.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "classicalSecurityLevel": 256
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "description": "TLS record protection.",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "description": "TLS record protection (OpenSSL on Linux; newer Windows builds).",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "OpenSSL libssl / Windows SChannel"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:algorithm:hkdf-sha256",
+      "name": "HKDF-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "classicalSecurityLevel": 128
+        }
+      },
+      "description": "TLS 1.3 key schedule (TLS 1.2 uses the SHA-256/SHA-384 PRF).",
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Negotiated by the OS TLS stack for HTTPS to cloud.xvirus.net."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel / OpenSSL libssl"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:related:authenticode-pkcs7",
+      "name": "Authenticode PKCS#7 SignedData (scanned files)",
+      "description": "Embedded signatures read from scanned PE files to get the signer name and to decide whether the file is trusted.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.113549.1.7.2",
+        "relatedCryptoMaterialProperties": {
+          "type": "signature",
+          "format": "PKCS#7",
+          "state": "active",
+          "algorithmRef": "crypto:algorithm:rsa-pkcs1v15-sha256"
+        }
+      },
+      "properties": [
+        {
+          "name": "xvirus:usage",
+          "value": "Signer subject name compared with malvendor.db; a trusted signature skips heuristics/AI. On Linux the PKCS#7 blob is parsed manually from the PE certificate table."
+        },
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/Utils.cs:23-104 (X509Certificate2 / X509Certificate2Collection.Import); BaseLibrary/Modules/SignatureVerifier.cs; BaseLibrary/Modules/Scanner.cs:188-195"
+        },
+        {
+          "name": "xvirus:revocationChecking",
+          "value": "disabled (WTD_REVOKE_NONE, WTD_CACHE_ONLY_URL_RETRIEVAL) so scans stay offline"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:protocol:tls-1.3",
+      "name": "TLS 1.3 (HTTPS client)",
+      "description": "HTTPS from System.Net.Http.HttpClient to cloud.xvirus.net (update manifest, database/model downloads, cloud reputation).",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ],
+              "algorithms": [
+                "crypto:algorithm:aes-256-gcm",
+                "crypto:algorithm:sha-384"
+              ]
+            },
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ],
+              "algorithms": [
+                "crypto:algorithm:aes-128-gcm",
+                "crypto:algorithm:sha-256",
+                "crypto:algorithm:hkdf-sha256"
+              ]
+            },
+            {
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "identifiers": [
+                "0x13",
+                "0x03"
+              ],
+              "algorithms": [
+                "crypto:algorithm:chacha20-poly1305",
+                "crypto:algorithm:sha-256",
+                "crypto:algorithm:hkdf-sha256"
+              ]
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto:algorithm:x25519",
+            "crypto:algorithm:ecdh-p256",
+            "crypto:algorithm:rsa-pss",
+            "crypto:algorithm:ecdsa-p256-sha256"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "xvirus:source",
+          "value": "BaseLibrary/Modules/Updater.cs:73-104; BaseLibrary/Modules/CloudReputation.cs:15-27"
+        },
+        {
+          "name": "xvirus:configuration",
+          "value": "OS defaults: no SslProtocols, cipher or certificate-validation overrides in code. Cipher suites listed are the OS-default TLS 1.3 suites; the server chooses."
+        },
+        {
+          "name": "xvirus:certificateValidation",
+          "value": "default system trust store chain validation; no certificate pinning; no CRL/OCSP check (HttpClient default)"
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel (win-x64); OpenSSL libssl (linux-x64, linux-musl-x64)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:protocol:tls-1.2",
+      "name": "TLS 1.2 (HTTPS client)",
+      "description": "Fallback HTTPS protocol version when the server does not negotiate TLS 1.3.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ],
+              "algorithms": [
+                "crypto:algorithm:x25519",
+                "crypto:algorithm:ecdh-p256",
+                "crypto:algorithm:rsa-pkcs1v15-sha256",
+                "crypto:algorithm:aes-256-gcm",
+                "crypto:algorithm:sha-384"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ],
+              "algorithms": [
+                "crypto:algorithm:x25519",
+                "crypto:algorithm:ecdh-p256",
+                "crypto:algorithm:rsa-pkcs1v15-sha256",
+                "crypto:algorithm:aes-128-gcm",
+                "crypto:algorithm:sha-256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ],
+              "algorithms": [
+                "crypto:algorithm:x25519",
+                "crypto:algorithm:ecdh-p256",
+                "crypto:algorithm:ecdsa-p256-sha256",
+                "crypto:algorithm:aes-128-gcm",
+                "crypto:algorithm:sha-256"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "xvirus:configuration",
+          "value": "OS defaults; representative ECDHE+AEAD suites shown. TLS 1.0/1.1 are disabled by default on supported Windows and OpenSSL builds."
+        },
+        {
+          "name": "xvirus:providedBy",
+          "value": "Windows SChannel (win-x64); OpenSSL libssl (linux-x64, linux-musl-x64)"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "service:xvirus-cloud-updateinfo",
+      "provider": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus update info",
+      "endpoints": [
+        "https://cloud.xvirus.net/api/updateinfo"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "description": "Returns current database/model versions and their download URLs. Called by checkUpdate / CLI update.",
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "app code"
+        },
+        {
+          "flow": "inbound",
+          "classification": "version manifest, database and model files"
+        }
+      ]
+    },
+    {
+      "bom-ref": "service:xvirus-cloud-reputation",
+      "provider": {
+        "name": "Xvirus",
+        "url": [
+          "https://xvirus.net"
+        ]
+      },
+      "name": "Xvirus cloud reputation",
+      "endpoints": [
+        "https://cloud.xvirus.net/api/reputation"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "description": "MD5 hash reputation lookup, used only when EnableCloudScan is on. Fail-open with a 4 s timeout.",
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "file MD5 hash"
+        },
+        {
+          "flow": "inbound",
+          "classification": "malware verdict"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto:algorithm:aes-128-gcm",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:aes-256-gcm",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:chacha20-poly1305",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:ecdh-p256",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:ecdsa-p256-sha256",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:hkdf-sha256",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:md5",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:rsa-pkcs1v15-sha256",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:rsa-pss",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:sha-1",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:sha-256",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:sha-384",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:algorithm:x25519",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto:protocol:tls-1.2",
+      "dependsOn": [
+        "crypto:algorithm:aes-128-gcm",
+        "crypto:algorithm:aes-256-gcm",
+        "crypto:algorithm:ecdh-p256",
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:rsa-pkcs1v15-sha256",
+        "crypto:algorithm:sha-256",
+        "crypto:algorithm:sha-384",
+        "crypto:algorithm:x25519"
+      ]
+    },
+    {
+      "ref": "crypto:protocol:tls-1.3",
+      "dependsOn": [
+        "crypto:algorithm:aes-128-gcm",
+        "crypto:algorithm:aes-256-gcm",
+        "crypto:algorithm:chacha20-poly1305",
+        "crypto:algorithm:ecdh-p256",
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:hkdf-sha256",
+        "crypto:algorithm:rsa-pss",
+        "crypto:algorithm:sha-256",
+        "crypto:algorithm:sha-384",
+        "crypto:algorithm:x25519"
+      ]
+    },
+    {
+      "ref": "crypto:related:authenticode-pkcs7",
+      "dependsOn": [
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:rsa-pkcs1v15-sha256",
+        "crypto:algorithm:sha-256"
+      ]
+    },
+    {
+      "ref": "cryptolib:dotnet-system-security-cryptography@8.0.34",
+      "dependsOn": [
+        "cryptolib:openssl",
+        "cryptolib:windows-cng",
+        "cryptolib:windows-schannel"
+      ],
+      "provides": [
+        "crypto:algorithm:md5",
+        "crypto:algorithm:sha-1",
+        "crypto:protocol:tls-1.2",
+        "crypto:protocol:tls-1.3",
+        "crypto:related:authenticode-pkcs7"
+      ]
+    },
+    {
+      "ref": "cryptolib:openssl",
+      "dependsOn": [],
+      "provides": [
+        "crypto:algorithm:aes-128-gcm",
+        "crypto:algorithm:aes-256-gcm",
+        "crypto:algorithm:chacha20-poly1305",
+        "crypto:algorithm:ecdh-p256",
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:hkdf-sha256",
+        "crypto:algorithm:md5",
+        "crypto:algorithm:rsa-pkcs1v15-sha256",
+        "crypto:algorithm:rsa-pss",
+        "crypto:algorithm:sha-1",
+        "crypto:algorithm:sha-256",
+        "crypto:algorithm:sha-384",
+        "crypto:algorithm:x25519",
+        "crypto:protocol:tls-1.2",
+        "crypto:protocol:tls-1.3"
+      ]
+    },
+    {
+      "ref": "cryptolib:windows-cng",
+      "dependsOn": [],
+      "provides": [
+        "crypto:algorithm:md5",
+        "crypto:algorithm:sha-1",
+        "crypto:algorithm:sha-256",
+        "crypto:algorithm:sha-384"
+      ]
+    },
+    {
+      "ref": "cryptolib:windows-schannel",
+      "dependsOn": [
+        "cryptolib:windows-cng"
+      ],
+      "provides": [
+        "crypto:algorithm:aes-128-gcm",
+        "crypto:algorithm:aes-256-gcm",
+        "crypto:algorithm:chacha20-poly1305",
+        "crypto:algorithm:ecdh-p256",
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:hkdf-sha256",
+        "crypto:algorithm:rsa-pkcs1v15-sha256",
+        "crypto:algorithm:rsa-pss",
+        "crypto:algorithm:sha-256",
+        "crypto:algorithm:sha-384",
+        "crypto:algorithm:x25519",
+        "crypto:protocol:tls-1.2",
+        "crypto:protocol:tls-1.3"
+      ]
+    },
+    {
+      "ref": "cryptolib:windows-wintrust",
+      "dependsOn": [
+        "cryptolib:windows-cng"
+      ],
+      "provides": [
+        "crypto:algorithm:ecdsa-p256-sha256",
+        "crypto:algorithm:rsa-pkcs1v15-sha256",
+        "crypto:algorithm:sha-256",
+        "crypto:related:authenticode-pkcs7"
+      ]
+    },
+    {
+      "ref": "xvirus:BaseLibrary",
+      "dependsOn": [
+        "crypto:algorithm:md5",
+        "crypto:algorithm:sha-1",
+        "crypto:algorithm:sha-256",
+        "crypto:protocol:tls-1.2",
+        "crypto:protocol:tls-1.3",
+        "crypto:related:authenticode-pkcs7",
+        "cryptolib:dotnet-system-security-cryptography@8.0.34",
+        "cryptolib:windows-wintrust"
+      ]
+    },
+    {
+      "ref": "xvirus:CSharpSDK",
+      "dependsOn": [
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:NativeSDK",
+      "dependsOn": [
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:NodeSDK",
+      "dependsOn": [
+        "xvirus:BaseLibrary"
+      ]
+    },
+    {
+      "ref": "xvirus:XvirusCLI",
+      "dependsOn": [
+        "xvirus:CSharpSDK"
+      ]
+    },
+    {
+      "ref": "xvirus:XvirusSDK-bundle",
+      "dependsOn": [
+        "xvirus:BaseLibrary",
+        "xvirus:CSharpSDK",
+        "xvirus:NativeSDK",
+        "xvirus:NodeSDK",
+        "xvirus:XvirusCLI"
+      ]
+    }
+  ]
+}
