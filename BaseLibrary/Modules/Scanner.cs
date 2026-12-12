@@ -20,7 +20,8 @@ namespace Xvirus
         // supplies its own id). Every scan owns its own CancellationTokenSource, and several scans
         // may share an id: CancelScan(id) signals all of them. Starting a scan never cancels another.
         // All access goes through _scansLock so a CTS is only disposed after it has left the set.
-        private readonly Dictionary<string, HashSet<CancellationTokenSource>> _activeScans = new();
+        // Ids are compared case-sensitively
+        private readonly Dictionary<string, HashSet<CancellationTokenSource>> _activeScans = new(StringComparer.Ordinal);
         private readonly object _scansLock = new();
 
         public Scanner(SettingsDTO settings, DB database, AI ai, AIScript aiScript, Rules rules)
@@ -504,9 +505,13 @@ namespace Xvirus
                     {
                         result = ScanFileInternal(filePath, cts.Token);
                     }
-                    catch (OperationCanceledException)
+                    catch (OperationCanceledException) when (cts.IsCancellationRequested)
                     {
                         yield break;
+                    }
+                    catch (Exception ex)
+                    {
+                        result = new ScanResult(-1, ex.Message, filePath);
                     }
 
                     yield return result;
