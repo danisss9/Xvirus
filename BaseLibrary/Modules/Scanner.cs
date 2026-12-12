@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -17,11 +16,12 @@ namespace Xvirus
         private readonly AIScript aiScript;
         private readonly Rules rules;
 
-        // Registry of in-progress scans, keyed by the file or folder path being scanned, so
-        // concurrent scans of different paths each have an independent CancellationTokenSource and
-        // can be cancelled individually via CancelScan(path). Starting a new scan of a path that is
-        // already being scanned cancels and replaces the in-progress one.
-        private readonly ConcurrentDictionary<string, CancellationTokenSource> _activeScans = new();
+        // Registry of in-progress scans, keyed by scan id (the file or folder path unless the caller
+        // supplies its own id). Every scan owns its own CancellationTokenSource, and several scans
+        // may share an id: CancelScan(id) signals all of them. Starting a scan never cancels another.
+        // All access goes through _scansLock so a CTS is only disposed after it has left the set.
+        private readonly Dictionary<string, HashSet<CancellationTokenSource>> _activeScans = new();
+        private readonly object _scansLock = new();
 
         public Scanner(SettingsDTO settings, DB database, AI ai, AIScript aiScript, Rules rules)
         {
@@ -46,50 +46,66 @@ namespace Xvirus
         /// </summary>
         public void Dispose()
         {
-            foreach (var kvp in _activeScans)
+            lock (_scansLock)
             {
-                try { kvp.Value.Cancel(); } catch (ObjectDisposedException) { }
-                kvp.Value.Dispose();
+                // Cancel only; each scan disposes its own CTS in UnregisterScan once it unwinds.
+                foreach (var set in _activeScans.Values)
+                    foreach (var cts in set)
+                        cts.Cancel();
+                _activeScans.Clear();
             }
-            _activeScans.Clear();
 
             ai.Dispose();
             aiScript.Unload();
         }
 
-        private CancellationTokenSource RegisterScan(string path)
+        private CancellationTokenSource RegisterScan(string scanId, CancellationToken? token = null)
         {
-            var cts = new CancellationTokenSource();
-            _activeScans.AddOrUpdate(path, cts, (_, existing) =>
+            // A linked CTS cancels when either the caller's token or this registry entry is cancelled.
+            // Disposing it in UnregisterScan also detaches it from the caller's token.
+            var cts = token.HasValue
+                ? CancellationTokenSource.CreateLinkedTokenSource(token.Value)
+                : new CancellationTokenSource();
+            lock (_scansLock)
             {
-                // A scan of this path is already running; cancel and replace it.
-                try { existing.Cancel(); } catch (ObjectDisposedException) { }
-                existing.Dispose();
-                return cts;
-            });
+                if (!_activeScans.TryGetValue(scanId, out var set))
+                    _activeScans[scanId] = set = [];
+                set.Add(cts);
+            }
             return cts;
         }
 
-        private void UnregisterScan(string path, CancellationTokenSource owned)
+        private void UnregisterScan(string scanId, CancellationTokenSource owned)
         {
-            // Only remove if the registered cts is still ours (not replaced by a newer same-path scan).
-            _activeScans.TryRemove(new KeyValuePair<string, CancellationTokenSource>(path, owned));
+            lock (_scansLock)
+            {
+                if (_activeScans.TryGetValue(scanId, out var set) && set.Remove(owned) && set.Count == 0)
+                    _activeScans.Remove(scanId);
+            }
+            // Safe outside the lock: owned is no longer reachable from the registry.
             owned.Dispose();
         }
 
         /// <summary>
-        /// Cancels the in-progress scan of the file or folder at <paramref name="path"/>.
-        /// Returns <c>true</c> if a matching scan was signalled to cancel, <c>false</c> otherwise.
+        /// Cancels every in-progress scan registered under <paramref name="scanId"/> (the file or
+        /// folder path, unless a custom id was supplied when the scan was started).
+        /// Returns <c>true</c> if at least one scan was signalled to cancel, <c>false</c> otherwise.
         /// Safe to call from another thread while a scan is running.
         /// </summary>
-        public bool CancelScan(string path)
+        public bool CancelScan(string scanId)
         {
-            if (path != null && _activeScans.TryGetValue(path, out var cts))
+            if (scanId == null)
+                return false;
+
+            lock (_scansLock)
             {
-                try { cts.Cancel(); return true; }
-                catch (ObjectDisposedException) { return false; }
+                if (!_activeScans.TryGetValue(scanId, out var set) || set.Count == 0)
+                    return false;
+
+                foreach (var cts in set)
+                    cts.Cancel();
+                return true;
             }
-            return false;
         }
 
         /// <summary>
@@ -99,29 +115,52 @@ namespace Xvirus
         public int CancelAllScans()
         {
             int count = 0;
-            foreach (var kvp in _activeScans)
+            lock (_scansLock)
             {
-                try { kvp.Value.Cancel(); count++; }
-                catch (ObjectDisposedException) { }
+                foreach (var set in _activeScans.Values)
+                {
+                    foreach (var cts in set)
+                    {
+                        cts.Cancel();
+                        count++;
+                    }
+                }
             }
             return count;
         }
 
         /// <summary>
         /// Scans a single file. The scan is registered under <paramref name="filePath"/> and can be
-        /// cancelled while in progress via <see cref="CancelScan(string)"/>. Starting another scan of
-        /// the same path cancels and replaces the in-progress one.
+        /// cancelled while in progress via <see cref="CancelScan(string)"/>. Concurrent scans of the
+        /// same path run independently; cancelling the path cancels all of them.
         /// </summary>
         public ScanResult ScanFile(string filePath)
         {
-            var cts = RegisterScan(filePath);
-            try { return ScanFile(filePath, cts.Token); }
-            finally { UnregisterScan(filePath, cts); }
+            return ScanFile(filePath, filePath);
         }
 
+        /// <summary>
+        /// Scans a single file, registering the scan under <paramref name="scanId"/> so it can be
+        /// cancelled via <see cref="CancelScan(string)"/> with that id.
+        /// </summary>
+        public ScanResult ScanFile(string filePath, string scanId)
+        {
+            var cts = RegisterScan(scanId);
+            try { return ScanFileInternal(filePath, cts.Token); }
+            finally { UnregisterScan(scanId, cts); }
+        }
+
+        /// <summary>
+        /// Scans a single file using a caller-owned token. The scan is registered under a private
+        /// random id, so it stops when <paramref name="ct"/> is cancelled or on
+        /// <see cref="CancelAllScans"/>, but <see cref="CancelScan(string)"/> cannot target it.
+        /// </summary>
         public ScanResult ScanFile(string filePath, CancellationToken ct)
         {
-            return ScanFileInternal(filePath, ct, 0);
+            var scanId = Guid.NewGuid().ToString("N");
+            var cts = RegisterScan(scanId, ct);
+            try { return ScanFileInternal(filePath, cts.Token); }
+            finally { UnregisterScan(scanId, cts); }
         }
 
         /// <summary>
@@ -129,7 +168,7 @@ namespace Xvirus
         /// tracks how many archive layers we have descended through so nested archives cannot
         /// recurse unbounded.
         /// </summary>
-        private ScanResult ScanFileInternal(string filePath, CancellationToken ct, int archiveDepth)
+        private ScanResult ScanFileInternal(string filePath, CancellationToken ct, int archiveDepth = 0)
         {
             ct.ThrowIfCancellationRequested();
 
@@ -414,43 +453,66 @@ namespace Xvirus
         /// <summary>
         /// Scans a folder. The scan is registered under <paramref name="folderPath"/> and can be
         /// cancelled while in progress via <see cref="CancelScan(string)"/>. A cancelled scan stops
-        /// gracefully and yields the results gathered so far.
+        /// gracefully and yields the results gathered so far. Concurrent scans of the same folder run
+        /// independently; cancelling the path cancels all of them.
         /// </summary>
         public IEnumerable<ScanResult> ScanFolder(string folderPath)
         {
-            var cts = RegisterScan(folderPath);
-            try
-            {
-                foreach (var result in ScanFolder(folderPath, cts.Token))
-                    yield return result;
-            }
-            finally { UnregisterScan(folderPath, cts); }
+            return ScanFolder(folderPath, folderPath);
         }
 
+        /// <summary>
+        /// Scans a folder, registering the scan under <paramref name="scanId"/> so it can be
+        /// cancelled via <see cref="CancelScan(string)"/> with that id. A cancelled scan stops
+        /// gracefully and yields the results gathered so far. The scan is registered when
+        /// enumeration starts, not when this method is called.
+        /// </summary>
+        public IEnumerable<ScanResult> ScanFolder(string folderPath, string scanId)
+        {
+            return ScanFolderInternal(folderPath, scanId, null);
+        }
+
+        /// <summary>
+        /// Scans a folder using a caller-owned token. The scan is registered under a private random
+        /// id, so it stops when <paramref name="ct"/> is cancelled or on <see cref="CancelAllScans"/>,
+        /// but <see cref="CancelScan(string)"/> cannot target it. A cancelled scan stops gracefully
+        /// and yields the results gathered so far. The scan is registered when enumeration starts,
+        /// not when this method is called.
+        /// </summary>
         public IEnumerable<ScanResult> ScanFolder(string folderPath, CancellationToken ct)
         {
-            if (!Directory.Exists(folderPath))
-                yield break;
+            return ScanFolderInternal(folderPath, Guid.NewGuid().ToString("N"), ct);
+        }
 
-            var filePaths = Directory.GetFiles(folderPath, "*", new EnumerationOptions() { RecurseSubdirectories = true, AttributesToSkip = 0 });
-
-            foreach (var filePath in filePaths)
+        private IEnumerable<ScanResult> ScanFolderInternal(string folderPath, string scanId, CancellationToken? ct)
+        {
+            var cts = RegisterScan(scanId, ct);
+            try
             {
-                if (ct.IsCancellationRequested)
+                if (!Directory.Exists(folderPath))
                     yield break;
 
-                ScanResult result;
-                try
-                {
-                    result = ScanFile(filePath, ct);
-                }
-                catch (OperationCanceledException)
-                {
-                    yield break;
-                }
+                var filePaths = Directory.GetFiles(folderPath, "*", new EnumerationOptions() { RecurseSubdirectories = true, AttributesToSkip = 0 });
 
-                yield return result;
+                foreach (var filePath in filePaths)
+                {
+                    if (cts.IsCancellationRequested)
+                        yield break;
+
+                    ScanResult result;
+                    try
+                    {
+                        result = ScanFileInternal(filePath, cts.Token);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        yield break;
+                    }
+
+                    yield return result;
+                }
             }
+            finally { UnregisterScan(scanId, cts); }
         }
     }
 }
