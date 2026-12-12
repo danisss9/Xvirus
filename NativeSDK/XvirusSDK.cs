@@ -39,12 +39,12 @@ namespace Xvirus
         }
 
         [UnmanagedCallersOnly(EntryPoint = "scan")]
-        public static ScanResult Scan(IntPtr filePath)
+        public static ScanResult Scan(IntPtr filePath, IntPtr scanId)
         {
             try
             {
-                var filePathAux = Marshal.PtrToStringUni(filePath);
-                var result = ScanAux(filePathAux!);
+                var filePathAux = Marshal.PtrToStringUni(filePath)!;
+                var result = ScanAux(filePathAux, Marshal.PtrToStringUni(scanId) ?? filePathAux);
                 return new ScanResult()
                 {
                     Sucess = true,
@@ -61,12 +61,12 @@ namespace Xvirus
         }
 
         [UnmanagedCallersOnly(EntryPoint = "scanAsString")]
-        public static ActionResult ScanAsString(IntPtr filePath)
+        public static ActionResult ScanAsString(IntPtr filePath, IntPtr scanId)
         {
             try
             {
-                var filePathAux = Marshal.PtrToStringUni(filePath);
-                var result = JsonSerializer.Serialize(ScanAux(filePathAux!), SourceGenerationContext.Default.ScanResult);
+                var filePathAux = Marshal.PtrToStringUni(filePath)!;
+                var result = JsonSerializer.Serialize(ScanAux(filePathAux, Marshal.PtrToStringUni(scanId) ?? filePathAux), SourceGenerationContext.Default.ScanResult);
                 return new ActionResult() { Sucess = true, Result = Marshal.StringToHGlobalUni(result) };
             }
             catch (Exception e)
@@ -76,12 +76,12 @@ namespace Xvirus
         }
 
         [UnmanagedCallersOnly(EntryPoint = "scanFolder")]
-        public static IntPtr ScanFolder(IntPtr folderPath)
+        public static IntPtr ScanFolder(IntPtr folderPath, IntPtr scanId)
         {
             try
             {
-                var folderPathAux = Marshal.PtrToStringUni(folderPath);
-                var results = ScanFolderAux(folderPathAux!);
+                var folderPathAux = Marshal.PtrToStringUni(folderPath)!;
+                var results = ScanFolderAux(folderPathAux, Marshal.PtrToStringUni(scanId) ?? folderPathAux);
 
                 // One extra, all-zero element terminates the array (Path == NULL) so C
                 // callers know where it ends.
@@ -121,12 +121,12 @@ namespace Xvirus
         }
 
         [UnmanagedCallersOnly(EntryPoint = "scanFolderAsString")]
-        public static ActionResult ScanFolderAsString(IntPtr folderPath)
+        public static ActionResult ScanFolderAsString(IntPtr folderPath, IntPtr scanId)
         {
             try
             {
-                var folderPathAux = Marshal.PtrToStringUni(folderPath);
-                var result = JsonSerializer.Serialize(ScanFolderAux(folderPathAux!), SourceGenerationContext.Default.ScanResultArray);
+                var folderPathAux = Marshal.PtrToStringUni(folderPath)!;
+                var result = JsonSerializer.Serialize(ScanFolderAux(folderPathAux, Marshal.PtrToStringUni(scanId) ?? folderPathAux), SourceGenerationContext.Default.ScanResultArray);
                 return new ActionResult() { Sucess = true, Result = Marshal.StringToHGlobalUni(result) };
             }
             catch (Exception e)
@@ -206,12 +206,12 @@ namespace Xvirus
             return Marshal.StringToHGlobalUni(AppInfo.GetVersion());
         }
 
-        private static Model.ScanResult ScanAux(string filePath)
+        private static Model.ScanResult ScanAux(string filePath, string scanId)
         {
             if (Scanner == null)
                 LoadAux();
 
-            var result = Scanner!.ScanFile(filePath);
+            var result = Scanner!.ScanFile(filePath, scanId);
 
             if (result.MalwareScore == -1)
                 throw new Exception(result.Name);
@@ -219,12 +219,12 @@ namespace Xvirus
             return result;
         }
 
-        private static Model.ScanResult[] ScanFolderAux(string folderPath)
+        private static Model.ScanResult[] ScanFolderAux(string folderPath, string scanId)
         {
             if (Scanner == null)
                 LoadAux();
 
-            return Scanner!.ScanFolder(folderPath).ToArray();
+            return Scanner!.ScanFolder(folderPath, scanId).ToArray();
         }
 
         private static void LoadAux(bool force = false)

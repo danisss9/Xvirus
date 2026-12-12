@@ -35,11 +35,11 @@ struct ScanResult
 
 typedef ActionResult (*LoadFn)(bool force);
 typedef ActionResult (*UnloadFn)();
-typedef ScanResult (*ScanFn)(const wchar_t *filepath);
-typedef ActionResult (*ScanAsStringFn)(const wchar_t *filepath);
-typedef ScanResult *(*ScanFolderFn)(const wchar_t *folderPath);
-typedef ActionResult (*ScanFolderAsStringFn)(const wchar_t *folderPath);
-typedef ActionResult (*CancelScanFn)(const wchar_t *path);
+typedef ScanResult (*ScanFn)(const wchar_t *filepath, const wchar_t *scanId);
+typedef ActionResult (*ScanAsStringFn)(const wchar_t *filepath, const wchar_t *scanId);
+typedef ScanResult *(*ScanFolderFn)(const wchar_t *folderPath, const wchar_t *scanId);
+typedef ActionResult (*ScanFolderAsStringFn)(const wchar_t *folderPath, const wchar_t *scanId);
+typedef ActionResult (*CancelScanFn)(const wchar_t *scanIdOrPath);
 typedef ActionResult (*CancelAllScansFn)();
 typedef ActionResult (*CheckUpdatesFn)(bool loadDBAfterUpdate);
 typedef ActionResult (*GetSettingsFn)();

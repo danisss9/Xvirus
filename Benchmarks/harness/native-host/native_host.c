@@ -14,8 +14,8 @@ typedef struct { bool Sucess; wchar_t *Error; bool IsMalware; wchar_t *Name; dou
 
 typedef ActionResult (*LoadFn)(bool);
 typedef ActionResult (*UnloadFn)(void);
-typedef ScanResult (*ScanFn)(const wchar_t *);
-typedef ScanResult *(*ScanFolderFn)(const wchar_t *);
+typedef ScanResult (*ScanFn)(const wchar_t *, const wchar_t *); /* path, scanId (NULL = path) */
+typedef ScanResult *(*ScanFolderFn)(const wchar_t *, const wchar_t *);
 typedef ActionResult (*UpdateFn)(bool);
 typedef wchar_t *(*BaseFolderFn)(const wchar_t *);
 
@@ -109,13 +109,13 @@ int main(int argc, char **argv) {
             double warmT[16], times[256]; char name[512] = "";
             ScanResult r;
             for (int i = 0; i < warm; i++) {
-                t0 = now_ms(); r = scan(wpath); warmT[i] = now_ms() - t0;
+                t0 = now_ms(); r = scan(wpath, NULL); warmT[i] = now_ms() - t0;
                 wtoutf8(r.Sucess ? r.Name : r.Error, name, sizeof(name));
                 LocalFree(r.Sucess ? r.Name : r.Error); LocalFree(r.Path);
             }
             double c1 = cpu_ms();
             for (int i = 0; i < reps; i++) {
-                t0 = now_ms(); r = scan(wpath); times[i] = now_ms() - t0;
+                t0 = now_ms(); r = scan(wpath, NULL); times[i] = now_ms() - t0;
                 wtoutf8(r.Sucess ? r.Name : r.Error, name, sizeof(name));
                 LocalFree(r.Sucess ? r.Name : r.Error); LocalFree(r.Path);
             }
@@ -129,7 +129,7 @@ int main(int argc, char **argv) {
             // scanFolder returns one ScanResult per file followed by an all-zero terminator.
             int files = 0, malware = 0;
             t0 = now_ms();
-            ScanResult *arr = scanFolder(wpath);
+            ScanResult *arr = scanFolder(wpath, NULL);
             for (ScanResult *r = arr; arr && r->Path != NULL; r++) {
                 files++; if (r->Sucess && r->IsMalware) malware++;
                 LocalFree(r->Sucess ? r->Name : r->Error); LocalFree(r->Path);

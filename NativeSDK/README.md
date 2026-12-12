@@ -58,7 +58,7 @@ typedef struct { bool Sucess; const wchar_t* Result; const wchar_t* Error; } Act
 typedef struct { bool Sucess; const wchar_t* Error; bool IsMalware; const wchar_t* Name; double MalwareScore; const wchar_t* Path; } ScanResult;
 
 typedef ActionResult (*LoadFn)(bool);
-typedef ScanResult   (*ScanFn)(const wchar_t*);
+typedef ScanResult   (*ScanFn)(const wchar_t*, const wchar_t*);
 
 int main() {
     HMODULE lib = LoadLibraryW(L"XvirusSDK.dll");
@@ -66,7 +66,7 @@ int main() {
     ScanFn scan = (ScanFn)GetProcAddress(lib, "scan");
 
     load(false);
-    ScanResult r = scan(L"C:\\path\\to\\file.exe");
+    ScanResult r = scan(L"C:\\path\\to\\file.exe", NULL); // NULL scanId: registered under the path
     std::wcout << (r.IsMalware ? L"Malware: " : L"Safe: ") << r.Name << std::endl;
 
     FreeLibrary(lib);
@@ -81,11 +81,11 @@ All functions use C-compatible calling conventions. Strings are passed and retur
 | -------------------- | ------------------------ | -------------- | ------------------------------------------------------------------------------------- |
 | `load`               | `bool force`             | `ActionResult` | Loads the scan engine. If `force`=true reloads even if already loaded.                |
 | `unload`             | —                        | `ActionResult` | Unloads the scan engine from memory.                                                  |
-| `scan`               | `wchar_t* filePath`      | `ScanResult`   | Scans a single file. Returns a `ScanResult` struct.                                   |
-| `scanAsString`       | `wchar_t* filePath`      | `ActionResult` | Scans a single file. Returns result as a JSON string in `ActionResult`.               |
-| `scanFolder`         | `wchar_t* folderPath`    | `ScanResult*`  | Scans all files in a folder. Returns a terminated array of `ScanResult` (see below).  |
-| `scanFolderAsString` | `wchar_t* folderPath`    | `ActionResult` | Scans all files in a folder. Returns results as a JSON string.                        |
-| `cancelScan`         | `wchar_t* path`          | `ActionResult` | Cancels the in-progress scan of the given file/folder path. Call from another thread. |
+| `scan`               | `wchar_t* filePath`, `wchar_t* scanId`   | `ScanResult`   | Scans a single file. Returns a `ScanResult` struct.                                   |
+| `scanAsString`       | `wchar_t* filePath`, `wchar_t* scanId`   | `ActionResult` | Scans a single file. Returns result as a JSON string in `ActionResult`.               |
+| `scanFolder`         | `wchar_t* folderPath`, `wchar_t* scanId` | `ScanResult*`  | Scans all files in a folder. Returns a terminated array of `ScanResult` (see below).  |
+| `scanFolderAsString` | `wchar_t* folderPath`, `wchar_t* scanId` | `ActionResult` | Scans all files in a folder. Returns results as a JSON string.                        |
+| `cancelScan`         | `wchar_t* scanIdOrPath`  | `ActionResult` | Cancels every in-progress scan registered under the given scan id (or file/folder path when no id was given). Call from another thread. |
 | `cancelAllScans`     | —                        | `ActionResult` | Cancels every scan currently in progress. Call from another thread.                   |
 | `checkUpdates`       | `bool loadDBAfterUpdate` | `ActionResult` | Checks and downloads the latest databases and AI model.                               |
 | `getSettings`        | —                        | `ActionResult` | Returns the current settings as a JSON string.                                        |
@@ -98,7 +98,7 @@ All functions use C-compatible calling conventions. Strings are passed and retur
 `scanFolder` returns one `ScanResult` per file, followed by an all-zero terminator element (`Path == NULL`). It returns `NULL` if the folder scan fails. Every string in the array and the array itself are allocated with `LocalAlloc`, so free them with `LocalFree`:
 
 ```c
-ScanResult *results = scanFolder(L"C:\\folder");
+ScanResult *results = scanFolder(L"C:\\folder", NULL);
 if (results) {
     for (ScanResult *r = results; r->Path != NULL; r++) {
         // r->Sucess ? use r->IsMalware / r->Name / r->MalwareScore : use r->Error
