@@ -121,15 +121,17 @@ All functions are accessed through the `XvirusNodeSDK` named export.
 
 - **`unload()`** — Unloads the scan engine from memory and releases held resources.
 
-- **`scan(filePath: string): ScanResultNode`** — Scans the file at `filePath`. Returns a [`ScanResultNode`](#model) object. Throws an error if the file cannot be scanned.
+- **`scan(filePath: string, scanId?: string): ScanResultNode`** — Scans the file at `filePath`. Returns a [`ScanResultNode`](#model) object. Throws an error if the file cannot be scanned.
 
-- **`scanAsString(filePath: string): string`** — Scans the file at `filePath`. Returns the result as a JSON string.
+- **`scanAsString(filePath: string, scanId?: string): string`** — Scans the file at `filePath`. Returns the result as a JSON string.
 
-- **`scanFolder(folderPath: string): ScanResultNode[]`** — Scans all files inside the folder at `folderPath`. Returns an array of [`ScanResultNode`](#model) objects.
+- **`scanFolder(folderPath: string, scanId?: string): ScanResultNode[]`** — Scans all files inside the folder at `folderPath`. Returns an array of [`ScanResultNode`](#model) objects.
 
-- **`scanFolderAsString(folderPath: string): string`** — Scans all files inside the folder at `folderPath`. Returns the results as a JSON string.
+- **`scanFolderAsString(folderPath: string, scanId?: string): string`** — Scans all files inside the folder at `folderPath`. Returns the results as a JSON string.
 
-- **`cancelScan(path: string): boolean`** — Cancels the in-progress scan of the file or folder at `path` — the same path passed to `scan`/`scanFolder`. Returns `true` if a matching scan was signalled to cancel, `false` if none was active. Scans block the calling thread, so call this from a worker thread (e.g. via `worker_threads`) for it to take effect while a scan is in flight. A cancelled folder scan returns the results gathered so far.
+  All four scan functions take an optional `scanId`. The scan is registered under that id for `cancelScan`; without one it is registered under `filePath`/`folderPath`. Several scans may share an id, and cancelling it cancels all of them.
+
+- **`cancelScan(path: string): boolean`** — Cancels every in-progress scan registered under `path`: the `scanId` passed to a scan function, or the file/folder path when none was given. Returns `true` if at least one scan was signalled to cancel, `false` if none was active. Scans block the calling thread, so call this from a worker thread (e.g. via `worker_threads`) for it to take effect while a scan is in flight. A cancelled folder scan returns the results gathered so far.
 
 - **`cancelAllScans(): boolean`** — Cancels every scan currently in progress, regardless of path. Returns `true` if at least one scan was signalled to cancel, `false` if none was active. As with `cancelScan`, call this from a worker thread for it to take effect while a scan is in flight.
 

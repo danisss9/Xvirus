@@ -37,12 +37,13 @@ public static class XvirusNodeSDK
     private static Scanner? Scanner;
 
     /// <summary>
-    /// Cancels the in-progress scan of the file or folder at <paramref name="path"/>.
+    /// Cancels every in-progress scan registered under <paramref name="path"/>: the <c>scanId</c>
+    /// passed to <c>scan</c>/<c>scanFolder</c>, or the file or folder path when none was given.
     /// Returns <c>true</c> if a matching scan was signalled to cancel, <c>false</c> otherwise.
     /// Note: scans block the calling thread, so run concurrent scans on worker threads and call
     /// this from another thread for it to take effect while a scan is in flight.
     /// </summary>
-    /// <param name="path">The file or folder path passed to <c>scan</c>/<c>scanFolder</c>.</param>
+    /// <param name="path">The scan id, or the file or folder path passed to <c>scan</c>/<c>scanFolder</c>.</param>
     public static bool CancelScan(string path)
     {
         return Scanner?.CancelScan(path) ?? false;
@@ -94,15 +95,16 @@ public static class XvirusNodeSDK
     /// <summary>
     /// Scans a single file and returns a typed result object.
     /// </summary>
-    /// <param name="filePath">Absolute path to the file to scan. Also serves as the id for <c>cancelScan(filePath)</c>.</param>
+    /// <param name="filePath">Absolute path to the file to scan.</param>
+    /// <param name="scanId">Optional id to register the scan under for <c>cancelScan(scanId)</c>. Defaults to <paramref name="filePath"/>.</param>
     /// <returns>A <see cref="ScanResultNode"/> with detection details.</returns>
     /// <exception cref="Exception">Thrown when the file cannot be scanned.</exception>
-    public static ScanResultNode Scan(string filePath)
+    public static ScanResultNode Scan(string filePath, string? scanId = null)
     {
         if (Scanner == null)
             Load();
 
-        var result = Scanner!.ScanFile(filePath);
+        var result = Scanner!.ScanFile(filePath, scanId ?? filePath);
 
         if (result.MalwareScore == -1)
             throw new Exception(result.Name);
@@ -119,23 +121,25 @@ public static class XvirusNodeSDK
     /// <summary>
     /// Scans a single file and returns the result as a JSON string.
     /// </summary>
-    /// <param name="filePath">Absolute path to the file to scan. Also serves as the id for <c>cancelScan(filePath)</c>.</param>
-    public static string ScanAsString(string filePath)
+    /// <param name="filePath">Absolute path to the file to scan.</param>
+    /// <param name="scanId">Optional id to register the scan under for <c>cancelScan(scanId)</c>. Defaults to <paramref name="filePath"/>.</param>
+    public static string ScanAsString(string filePath, string? scanId = null)
     {
-        var result = Scan(filePath);
+        var result = Scan(filePath, scanId);
         return JsonSerializer.Serialize(result, NodeSourceGenerationContext.Default.ScanResultNode);
     }
 
     /// <summary>
     /// Scans all files in a folder and returns an array of result objects.
     /// </summary>
-    /// <param name="folderPath">Absolute path to the folder to scan. Also serves as the id for <c>cancelScan(folderPath)</c>.</param>
-    public static ScanResultNode[] ScanFolder(string folderPath)
+    /// <param name="folderPath">Absolute path to the folder to scan.</param>
+    /// <param name="scanId">Optional id to register the scan under for <c>cancelScan(scanId)</c>. Defaults to <paramref name="folderPath"/>.</param>
+    public static ScanResultNode[] ScanFolder(string folderPath, string? scanId = null)
     {
         if (Scanner == null)
             Load();
 
-        return Scanner!.ScanFolder(folderPath)
+        return Scanner!.ScanFolder(folderPath, scanId ?? folderPath)
             .Select(r => new ScanResultNode
             {
                 IsMalware = r.IsMalware,
@@ -149,10 +153,11 @@ public static class XvirusNodeSDK
     /// <summary>
     /// Scans all files in a folder and returns the results as a JSON string.
     /// </summary>
-    /// <param name="folderPath">Absolute path to the folder to scan. Also serves as the id for <c>cancelScan(folderPath)</c>.</param>
-    public static string ScanFolderAsString(string folderPath)
+    /// <param name="folderPath">Absolute path to the folder to scan.</param>
+    /// <param name="scanId">Optional id to register the scan under for <c>cancelScan(scanId)</c>. Defaults to <paramref name="folderPath"/>.</param>
+    public static string ScanFolderAsString(string folderPath, string? scanId = null)
     {
-        var results = ScanFolder(folderPath);
+        var results = ScanFolder(folderPath, scanId);
         return JsonSerializer.Serialize(results, NodeSourceGenerationContext.Default.ScanResultNodeArray);
     }
 
