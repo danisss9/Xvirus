@@ -28,7 +28,7 @@ Xvirus SDK 5.3.0 — Anti-malware scanning engine and desktop protection suite.
 Supported operating systems:
 
 - Windows: Windows 10 1607, Windows 11 22H2, Windows Server 2012, Windows Server Core 2012
-- Linux (glibc 2.35): Alpine 3.19, Azure Linux 3.0, CentOS Stream 9, Debian 12, Fedora 41, openSUSE Leap 15.6, RHEL 8, SUSE 15.6, Ubuntu 22.04
+- Linux (glibc 2.23): Alpine 3.19, Azure Linux 3.0, CentOS Stream 9, Debian 12, Fedora 41, openSUSE Leap 15.6, RHEL 8, SUSE 15.6, Ubuntu 22.04
 
 ## Choosing a Component
 

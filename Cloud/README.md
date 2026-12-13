@@ -23,13 +23,22 @@ The server listens on port 80. Place the NodeSDK files in `./sdk/` and the datab
 
 ## Build SDK
 
-Builds the NodeSDK for Linux x64 and copies the output to `./sdk/`:
+Builds the NodeSDK for Linux x64 and copies the output to `./sdk/`. On Windows, build it inside an Ubuntu 16.04 WSL distro (glibc 2.23), the same environment the release workflow uses for `NodeSDK-Linux-glibc.zip`:
 
 ```bash
-npm run build:sdk
+npm run build:sdk:wsl
 ```
 
-This runs `dotnet publish` on the `NodeSDK` project and copies `XvirusNodeSDK.node`, `XvirusNodeSDK.mjs`, `import.cjs`, the `.so` files, and `runtimes/linux-x64/` into `./sdk/`. The `runtimes` tree holds LLamaSharp's llama.cpp backend (`libllama.so`, `libggml*.so`, `libmtmd.so` under `native/<avx-variant>/`) — the script AI engine resolves it by relative path from the `./sdk/` base folder, so the directory layout must be preserved.
+This runs [`build-sdk.sh`](build-sdk.sh) in the `Ubuntu-16.04` distro. The first run installs clang-9 and the .NET 8 SDK there. The distro must be x64, so this does not work on ARM64 Windows. In that case, take `NodeSDK-Linux-glibc.zip` from the GitHub release instead and copy the same files. One-time setup:
+
+```bat
+curl -LO https://cloud-images.ubuntu.com/releases/xenial/release/ubuntu-16.04-server-cloudimg-amd64-wsl.rootfs.tar.gz
+wsl --import Ubuntu-16.04 %LOCALAPPDATA%\WSL\Ubuntu-16.04 ubuntu-16.04-server-cloudimg-amd64-wsl.rootfs.tar.gz
+```
+
+On a Linux x64 machine with the .NET 8 SDK and clang, run `npm run build:sdk` instead.
+
+Both run `dotnet publish` on the `NodeSDK` project and copy `XvirusNodeSDK.node`, `XvirusNodeSDK.mjs`, `import.cjs`, the `.so` files, and `runtimes/linux-x64/` into `./sdk/`. The `runtimes` tree holds LLamaSharp's llama.cpp backend (`libllama.so`, `libggml*.so`, `libmtmd.so` under `native/<avx-variant>/`) — the script AI engine resolves it by relative path from the `./sdk/` base folder, so the directory layout must be preserved.
 
 Create a `settings.json` inside `./sdk/` with `DatabaseFolder` set to `"Database"` (the shipped database and AI model files live in `./sdk/Database/`; `public/database/` only serves the update downloads).
 

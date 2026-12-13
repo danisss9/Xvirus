@@ -38,7 +38,7 @@ The following operating systems are supported:
   - Windows 11 22H2
   - Windows Server 2012
   - Windows Server Core 2012
-- Linux (glibc 2.35):
+- Linux (glibc 2.23):
   - Alpine Linux 3.19
   - Azure Linux 3.0
   - CentOS Stream 9
