@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:76edc565-d128-4f6f-a419-162451324046",
+  "serialNumber": "urn:uuid:0fb2d883-f1f9-4b84-aa9b-e1fcd2ae5669",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T23:34:54Z",
+    "timestamp": "2026-12-13T00:12:56Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -36,7 +36,7 @@
         ]
       },
       "name": "Xvirus SDK and CLI",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -96,7 +96,7 @@
         ]
       },
       "name": "BaseLibrary",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -116,8 +116,8 @@
         ]
       },
       "name": "XvirusSDK",
-      "version": "5.2.2",
-      "purl": "pkg:nuget/XvirusSDK@5.2.2",
+      "version": "5.3.0",
+      "purl": "pkg:nuget/XvirusSDK@5.3.0",
       "licenses": [
         {
           "license": {
@@ -137,7 +137,7 @@
         ]
       },
       "name": "XvirusSDK-Native",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -157,7 +157,7 @@
         ]
       },
       "name": "XvirusNodeSDK",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -177,7 +177,7 @@
         ]
       },
       "name": "XvirusCLI",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {

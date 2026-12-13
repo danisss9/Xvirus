@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d5a463fd-54c6-4cfb-a342-2ab6647ad41f",
+  "serialNumber": "urn:uuid:584a2733-bbef-4ad0-a086-f3755a9f52b3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T23:34:54Z",
+    "timestamp": "2026-12-13T00:12:56Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -36,7 +36,7 @@
         ]
       },
       "name": "Xvirus SDK and CLI",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -84,7 +84,7 @@
         ]
       },
       "name": "BaseLibrary",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -114,8 +114,8 @@
         ]
       },
       "name": "XvirusSDK",
-      "version": "5.2.2",
-      "purl": "pkg:nuget/XvirusSDK@5.2.2",
+      "version": "5.3.0",
+      "purl": "pkg:nuget/XvirusSDK@5.3.0",
       "licenses": [
         {
           "license": {
@@ -135,7 +135,7 @@
         },
         {
           "name": "xvirus:distribution",
-          "value": "XvirusSDK.5.2.2.nupkg; CSharpSDK.zip"
+          "value": "XvirusSDK.5.3.0.nupkg; CSharpSDK.zip"
         },
         {
           "name": "xvirus:selfContained",
@@ -153,7 +153,7 @@
         ]
       },
       "name": "XvirusSDK-Native",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -195,7 +195,7 @@
         ]
       },
       "name": "XvirusNodeSDK",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -237,7 +237,7 @@
         ]
       },
       "name": "XvirusCLI",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -869,15 +869,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.47",
       "name": "Microsoft.JavaScript.NodeApi.Generator",
-      "version": "0.9.44",
-      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "version": "0.9.47",
+      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.47",
       "scope": "excluded",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "730869e49d3e1f16fa7fe4f24080ab9bd7f4d06df2d8a08d5ab3b453bc810518903305e45febfd48c5fd6d465dd9961b010c025d8d6b5ff129cf204a3f12df99"
+          "content": "78a7f891c373ef3607b492f8c8ade9b93fb64edb4f0e262ae7736911f83e3c35fa21bb11c335face28a3272059cdf572359036a5b770f20aedb4617bdcd14c39"
         }
       ],
       "authors": [
@@ -894,7 +894,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi.Generator/0.9.44"
+          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi.Generator/0.9.47"
         },
         {
           "type": "website",
@@ -908,7 +908,7 @@
         },
         {
           "name": "xvirus:sourceCommit",
-          "value": "5b149325b1dad00b4c70446fc2a6564a01c152ca"
+          "value": "fcdcc164d5fd23772e5614701e57e4ffb9f81603"
         },
         {
           "name": "xvirus:usage",
@@ -918,15 +918,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "bom-ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.47",
       "name": "Microsoft.JavaScript.NodeApi",
-      "version": "0.9.44",
-      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "version": "0.9.47",
+      "purl": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.47",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5d058b5e046aff3bc007c5320398e88ecf1997a34af197f332c868c90191f131651e98a726aaeb8d912c56be9bdb5d8da2c657fcec5294cf47eeac2a7e066ddf"
+          "content": "03e2b7899fc082be8f74d42b7c0498e1ca96a9e5fb25f4809bbf3003aa95e98cc393430143ea6eb856ed76824f4d2593409158d4918ab3b28bee4c196d1f17d7"
         }
       ],
       "authors": [
@@ -943,7 +943,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi/0.9.44"
+          "url": "https://www.nuget.org/packages/Microsoft.JavaScript.NodeApi/0.9.47"
         },
         {
           "type": "website",
@@ -957,7 +957,7 @@
         },
         {
           "name": "xvirus:sourceCommit",
-          "value": "5b149325b1dad00b4c70446fc2a6564a01c152ca"
+          "value": "fcdcc164d5fd23772e5614701e57e4ffb9f81603"
         }
       ]
     },
@@ -2359,7 +2359,7 @@
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
+      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.47",
       "dependsOn": [
         "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.3.4",
         "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.1.0",
@@ -2367,7 +2367,7 @@
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+      "ref": "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.47",
       "dependsOn": []
     },
     {
@@ -2530,8 +2530,8 @@
       "ref": "xvirus:NodeSDK",
       "dependsOn": [
         "pkg:nuget/Microsoft.DotNet.ILCompiler@8.0.34",
-        "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.44",
-        "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.44",
+        "pkg:nuget/Microsoft.JavaScript.NodeApi.Generator@0.9.47",
+        "pkg:nuget/Microsoft.JavaScript.NodeApi@0.9.47",
         "pkg:nuget/Microsoft.NET.ILLink.Tasks@8.0.34",
         "xvirus:BaseLibrary"
       ]
