@@ -1,6 +1,6 @@
 # CSharpSDK
 
-Xvirus C# SDK 5.2.2
+Xvirus C# SDK 5.3.0
 
 ## Table of Contents
 

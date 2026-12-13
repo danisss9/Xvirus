@@ -4,10 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [5.3.0]
 
 ### Added
 
+- The scan functions of the Node.js and Native SDKs (`scan`, `scanAsString`, `scanFolder`,
+  `scanFolderAsString`) take an optional `scanId`. `cancelScan` cancels every in-progress scan
+  registered under that id, or under the file/folder path when no id was given. Several scans
+  can share an id. Ids are case-sensitive.
+- NativeSDK `ActionResult` and `ScanResult` have a new `ErrorId` field that gives the error
+  category (`FileNotFound`, `AccessDenied`, `Cancelled`, `Network`, …) so callers can branch
+  on it instead of on the message. It is `0` on success. The values are listed in
+  `NativeSDK/README.md` and the C enum in `NativeSDK/example/xvneng.h`.
+- CycloneDX software and cryptography bills of materials (`sbom.cdx.json`, `cbom.cdx.json`)
+  and the script that generates them (`scripts/generate-bom.py`).
 - `YaraTranslator`, a .NET 8 tool that converts YARA 4.x rules into Xvirus heuristic
   database entries (`heurlist.db` / `heurlist2.db`). It includes a parser, string and
   condition lowering, DNF-based line planning, database merge/prune support, validation,
@@ -15,21 +25,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Breaking (NativeSDK):** `scan`, `scanAsString`, `scanFolder` and `scanFolderAsString` now
+  take a second `scanId` argument; pass `NULL` to keep registering the scan under its path.
+  `ActionResult` gains a trailing `ErrorId` field, and `ScanResult` gains `ErrorId` between
+  `Error` and `IsMalware`, so C/C++ callers must update their function pointer types and
+  struct definitions.
 - Heuristic dependencies are now hard requirements in `Scanner`: an anchor with missing
   dependencies no longer falls through to score-based detection, and unnamed support
   patterns no longer contribute score. `DB.LoadAhoCorasick` also strips the `!` prefix
   from negative dependencies so they can be detected as present. Existing databases have
   no dependency entries, so their behaviour is unchanged.
-- XvirusUI and XvirusInstaller now use Tauri 2 instead of Neutralino.js. Building them
-  requires a Rust toolchain; the Neutralino CLI is no longer needed.
-  - XvirusUI: window placement, hide-on-close and the system tray are handled natively.
-    The AM/FW mode is chosen at build time (`npm run prod:am` / `prod:fw`) instead of by
-    rewriting `neutralino.config.json`. The app registers its AppUserModelID so Windows
-    shows its notifications.
-  - XvirusInstaller: the files to install are embedded in the installer binary instead of
-    as a base64 string in the frontend bundle. The output is now
-    `XvirusInstaller/dist/xvirus-installer.exe`, and declining the UAC prompt now shows an
-    error straight away instead of timing out.
+
+### Fixed
+
+- Starting a scan of a path that is already being scanned no longer cancels the earlier scan.
+  Concurrent scans now run independently.
+- A file that fails with an unexpected error during a folder scan (for example, one deleted or
+  locked mid-scan) is now returned as an error result instead of ending the folder scan.
 
 ## [5.2.2]
 

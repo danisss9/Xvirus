@@ -1,6 +1,6 @@
 # XvirusCLI
 
-Xvirus Command Line Interface 5.2.2
+Xvirus Command Line Interface 5.3.0
 
 ## Table of Contents
 
