@@ -43,7 +43,7 @@ int main()
     ActionResult loadResult = load(false);
     if (!loadResult.sucess)
     {
-        wcerr << L"Engine load failed: " << loadResult.error << endl;
+        wcerr << L"Engine load failed (" << loadResult.errorId << L"): " << loadResult.error << endl;
         return EXIT_FAILURE;
     }
     wcout << loadResult.result << endl;
@@ -59,7 +59,7 @@ int main()
     ScanResult result = scan(targetFile, nullptr); // NULL scanId: cancel from another thread with cancelScan(targetFile)
     if (!result.sucess)
     {
-        wcerr << L"Scan error: " << result.error << endl;
+        wcerr << L"Scan error (" << result.errorId << L"): " << result.error << endl;
     }
     else
     {

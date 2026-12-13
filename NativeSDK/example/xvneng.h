@@ -16,6 +16,25 @@
 #define BaseFolderFnKey "baseFolder"
 #define VersionFnKey "version"
 
+enum ErrorId
+{
+	ErrorId_None = 0,
+	ErrorId_Unknown = 1,
+	ErrorId_FileNotFound = 2,
+	ErrorId_DirectoryNotFound = 3,
+	ErrorId_AccessDenied = 4,
+	ErrorId_IO = 5,
+	ErrorId_FileTooBig = 6,
+	ErrorId_Cancelled = 7,
+	ErrorId_InvalidArgument = 8,
+	ErrorId_InvalidData = 9,
+	ErrorId_Network = 10,
+	ErrorId_Timeout = 11,
+	ErrorId_OutOfMemory = 12,
+	ErrorId_NotSupported = 13,
+	ErrorId_NoScanInProgress = 14
+};
+
 struct ActionResult
 {
 	bool sucess;

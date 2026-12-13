@@ -9,8 +9,8 @@
 #include <string.h>
 #include <wchar.h>
 
-typedef struct { bool Sucess; wchar_t *Result; wchar_t *Error; } ActionResult;
-typedef struct { bool Sucess; wchar_t *Error; bool IsMalware; wchar_t *Name; double MalwareScore; wchar_t *Path; } ScanResult;
+typedef struct { bool Sucess; wchar_t *Result; wchar_t *Error; int ErrorId; } ActionResult;
+typedef struct { bool Sucess; wchar_t *Error; int ErrorId; bool IsMalware; wchar_t *Name; double MalwareScore; wchar_t *Path; } ScanResult;
 
 typedef ActionResult (*LoadFn)(bool);
 typedef ActionResult (*UnloadFn)(void);

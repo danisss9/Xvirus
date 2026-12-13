@@ -20,7 +20,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -34,7 +34,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -45,6 +45,9 @@ namespace Xvirus
             {
                 var filePathAux = Marshal.PtrToStringUni(filePath)!;
                 var result = ScanAux(filePathAux, Marshal.PtrToStringUni(scanId) ?? filePathAux);
+                if (result.MalwareScore == -1)
+                    return new ScanResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(result.Name), ErrorId = ErrorIds.FromScanMessage(result.Name), Path = filePath };
+
                 return new ScanResult()
                 {
                     Sucess = true,
@@ -56,7 +59,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ScanResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), Path = filePath };
+                return new ScanResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e), Path = filePath };
             }
         }
 
@@ -66,12 +69,16 @@ namespace Xvirus
             try
             {
                 var filePathAux = Marshal.PtrToStringUni(filePath)!;
-                var result = JsonSerializer.Serialize(ScanAux(filePathAux, Marshal.PtrToStringUni(scanId) ?? filePathAux), SourceGenerationContext.Default.ScanResult);
+                var scanResult = ScanAux(filePathAux, Marshal.PtrToStringUni(scanId) ?? filePathAux);
+                if (scanResult.MalwareScore == -1)
+                    return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(scanResult.Name), ErrorId = ErrorIds.FromScanMessage(scanResult.Name) };
+
+                var result = JsonSerializer.Serialize(scanResult, SourceGenerationContext.Default.ScanResult);
                 return new ActionResult() { Sucess = true, Result = Marshal.StringToHGlobalUni(result) };
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -97,6 +104,7 @@ namespace Xvirus
                         {
                             Sucess = false,
                             Error = Marshal.StringToHGlobalUni(result.Name),
+                            ErrorId = ErrorIds.FromScanMessage(result.Name),
                             Path = Marshal.StringToHGlobalUni(result.Path)
                         }
                         : new ScanResult()
@@ -131,7 +139,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -141,7 +149,7 @@ namespace Xvirus
             var pathAux = Marshal.PtrToStringUni(path);
             return Scanner?.CancelScan(pathAux!) == true
                 ? new ActionResult() { Sucess = true, Result = Marshal.StringToHGlobalUni("Cancelled") }
-                : new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni("No scan in progress") };
+                : new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni("No scan in progress"), ErrorId = ErrorId.NoScanInProgress };
         }
 
         [UnmanagedCallersOnly(EntryPoint = "cancelAllScans")]
@@ -149,7 +157,7 @@ namespace Xvirus
         {
             return Scanner?.CancelAllScans() > 0
                 ? new ActionResult() { Sucess = true, Result = Marshal.StringToHGlobalUni("Cancelled") }
-                : new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni("No scan in progress") };
+                : new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni("No scan in progress"), ErrorId = ErrorId.NoScanInProgress };
         }
 
         [UnmanagedCallersOnly(EntryPoint = "checkUpdates")]
@@ -167,7 +175,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -181,7 +189,7 @@ namespace Xvirus
             }
             catch (Exception e)
             {
-                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message) };
+                return new ActionResult() { Sucess = false, Error = Marshal.StringToHGlobalUni(e.Message), ErrorId = ErrorIds.FromException(e) };
             }
         }
 
@@ -211,12 +219,7 @@ namespace Xvirus
             if (Scanner == null)
                 LoadAux();
 
-            var result = Scanner!.ScanFile(filePath, scanId);
-
-            if (result.MalwareScore == -1)
-                throw new Exception(result.Name);
-
-            return result;
+            return Scanner!.ScanFile(filePath, scanId);
         }
 
         private static Model.ScanResult[] ScanFolderAux(string folderPath, string scanId)
@@ -261,6 +264,7 @@ namespace Xvirus
         public bool Sucess { get; set; }
         public IntPtr Result { get; set; }
         public IntPtr Error { get; set; }
+        public ErrorId ErrorId { get; set; }
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -268,6 +272,7 @@ namespace Xvirus
     {
         public bool Sucess { get; set; }
         public IntPtr Error { get; set; }
+        public ErrorId ErrorId { get; set; }
         public bool IsMalware { get; set; }
         public IntPtr Name { get; set; }
         public double MalwareScore { get; set; }

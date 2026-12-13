@@ -54,8 +54,8 @@ Place the `Database` folder and `settings.json` next to the library before calli
 #include <windows.h>
 #include <iostream>
 
-typedef struct { bool Sucess; const wchar_t* Result; const wchar_t* Error; } ActionResult;
-typedef struct { bool Sucess; const wchar_t* Error; bool IsMalware; const wchar_t* Name; double MalwareScore; const wchar_t* Path; } ScanResult;
+typedef struct { bool Sucess; const wchar_t* Result; const wchar_t* Error; int ErrorId; } ActionResult;
+typedef struct { bool Sucess; const wchar_t* Error; int ErrorId; bool IsMalware; const wchar_t* Name; double MalwareScore; const wchar_t* Path; } ScanResult;
 
 typedef ActionResult (*LoadFn)(bool);
 typedef ScanResult   (*ScanFn)(const wchar_t*, const wchar_t*);
@@ -67,7 +67,10 @@ int main() {
 
     load(false);
     ScanResult r = scan(L"C:\\path\\to\\file.exe", NULL); // NULL scanId: registered under the path
-    std::wcout << (r.IsMalware ? L"Malware: " : L"Safe: ") << r.Name << std::endl;
+    if (r.Sucess)
+        std::wcout << (r.IsMalware ? L"Malware: " : L"Safe: ") << r.Name << std::endl;
+    else
+        std::wcout << L"Error " << r.ErrorId << L": " << r.Error << std::endl; // ErrorId: see "Errors"
 
     FreeLibrary(lib);
 }
@@ -101,7 +104,7 @@ All functions use C-compatible calling conventions. Strings are passed and retur
 ScanResult *results = scanFolder(L"C:\\folder", NULL);
 if (results) {
     for (ScanResult *r = results; r->Path != NULL; r++) {
-        // r->Sucess ? use r->IsMalware / r->Name / r->MalwareScore : use r->Error
+        // r->Sucess ? use r->IsMalware / r->Name / r->MalwareScore : use r->Error / r->ErrorId
         LocalFree(r->Sucess ? r->Name : r->Error);
         LocalFree(r->Path);
     }
@@ -124,8 +127,9 @@ Used by most functions to return a success/failure result.
 ```c
 typedef struct {
     bool     Sucess; // true on success
-    wchar_t* Result; // result string (on success)
-    wchar_t* Error;  // error message (on failure)
+    wchar_t* Result;  // result string (on success)
+    wchar_t* Error;   // error message (on failure)
+    int      ErrorId; // error category (on failure), 0 on success; see Errors
 } ActionResult;
 ```
 
@@ -137,6 +141,7 @@ Used by `scan` and `scanFolder` to return scan details.
 typedef struct {
     bool     Sucess;       // true on success
     wchar_t* Error;        // error message (on failure)
+    int      ErrorId;      // error category (on failure), 0 on success; see Errors
     bool     IsMalware;    // true if malware detected
     wchar_t* Name;         // detection name or status string
     double   MalwareScore; // 0–1 probability, -1 if there was an error
@@ -233,6 +238,48 @@ Example `settings.json`:
 
 ## Exceptions
 
-If a function fails, `ActionResult.Sucess` will be `false` and `ActionResult.Error` will contain the error message.
+If a function fails, `Sucess` is `false`, `Error` holds the error message and `ErrorId` holds the error category. This applies to both `ActionResult` and `ScanResult`, including each element returned by `scanFolder`. Branch on `ErrorId` rather than on the message: messages may change between versions, `ErrorId` values do not. `ErrorId` is `0` (`None`) when `Sucess` is `true`.
+
+`ErrorId` is a 32-bit `int`. Most values correspond to the .NET exception type that the C# and Node.js SDKs would throw:
+
+| Value | Name                | Meaning                                                                                      | .NET exception                                             |
+| ----- | ------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `0`   | `None`              | No error.                                                                                    | —                                                          |
+| `1`   | `Unknown`           | Any error that does not fit another category.                                                | Any other exception                                        |
+| `2`   | `FileNotFound`      | The file does not exist, e.g. `scan` on a missing file or a missing database file on `load`. | `FileNotFoundException`                                    |
+| `3`   | `DirectoryNotFound` | The folder does not exist.                                                                   | `DirectoryNotFoundException`                               |
+| `4`   | `AccessDenied`      | Permission to read or write the file or folder was denied.                                   | `UnauthorizedAccessException`                              |
+| `5`   | `IO`                | Any other I/O error, e.g. the file is locked by another process.                             | `IOException`                                              |
+| `6`   | `FileTooBig`        | The file is larger than the `MaxScanLength` setting.                                         | —                                                          |
+| `7`   | `Cancelled`         | The scan was cancelled with `cancelScan` or `cancelAllScans`.                                | `OperationCanceledException`                               |
+| `8`   | `InvalidArgument`   | An argument was invalid or missing, e.g. a `NULL` file path.                                 | `ArgumentException`                                        |
+| `9`   | `InvalidData`       | A file or server response could not be parsed, e.g. a malformed `settings.json`.             | `JsonException`, `FormatException`, `InvalidDataException` |
+| `10`  | `Network`           | A network request failed, e.g. in `checkUpdates`.                                            | `HttpRequestException`, `SocketException`                  |
+| `11`  | `Timeout`           | The operation timed out, e.g. an update download.                                            | `TimeoutException`                                         |
+| `12`  | `OutOfMemory`       | Not enough memory.                                                                           | `OutOfMemoryException`                                     |
+| `13`  | `NotSupported`      | The operation is not supported on this platform.                                             | `NotSupportedException`                                    |
+| `14`  | `NoScanInProgress`  | `cancelScan` or `cancelAllScans` found no scan in progress to cancel.                        | —                                                          |
+
+New values may be added in later versions, so treat any value you do not recognise as `Unknown`.
+
+```c
+typedef enum {
+    ErrorId_None              = 0,
+    ErrorId_Unknown           = 1,
+    ErrorId_FileNotFound      = 2,
+    ErrorId_DirectoryNotFound = 3,
+    ErrorId_AccessDenied      = 4,
+    ErrorId_IO                = 5,
+    ErrorId_FileTooBig        = 6,
+    ErrorId_Cancelled         = 7,
+    ErrorId_InvalidArgument   = 8,
+    ErrorId_InvalidData       = 9,
+    ErrorId_Network           = 10,
+    ErrorId_Timeout           = 11,
+    ErrorId_OutOfMemory       = 12,
+    ErrorId_NotSupported      = 13,
+    ErrorId_NoScanInProgress  = 14
+} ErrorId;
+```
 
 All exceptions are also logged in the `errorlog.txt` file next to the library.
